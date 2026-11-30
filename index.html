@@ -1,6 +1,14 @@
 
 
 
+
+
+
+
+
+
+
+
 <style>
 html, body {
   margin:0!important;
@@ -630,6 +638,57 @@ html, body {
 }
 #itu-theme .new-member-card:hover { background:linear-gradient(110deg,#292929,#101010)!important; border-color:#888!important; box-shadow:0 0 8px rgba(255,255,255,.10)!important; }
 #itu-theme[data-color="on"] .new-member-card:hover { background:linear-gradient(110deg,#17452b,#2c1118)!important; border-color:#c5a454!important; }
+
+/* COLORFUL PARTY THEME — main mode */
+#itu-theme:not([data-color="on"]) {
+  background:radial-gradient(ellipse at 12% 0%,#452078 0%,#151029 35%,#07070d 78%,#030305 100%)!important;
+  color:#fff!important;
+  border-color:#ff65d8!important;
+  box-shadow:0 0 18px rgba(255,76,210,.2),inset 0 0 30px rgba(74,91,255,.08)!important;
+}
+#itu-theme:not([data-color="on"]) .itu-title-main {
+  background:linear-gradient(90deg,#ff4fa3,#ffbd45,#72ff88,#4de1ff,#a678ff,#ff4fa3)!important;
+  background-size:300% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  animation:ituRainbow 6s linear infinite;
+}
+@keyframes ituRainbow {to{background-position:300% 0}}
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .watch-profile,
+#itu-theme:not([data-color="on"]) .member-counter,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel {
+  background:linear-gradient(140deg,rgba(77,33,122,.8),rgba(14,17,43,.95),rgba(18,54,80,.8))!important;
+  border-color:#8e62ff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 12px rgba(111,87,255,.11)!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-owner-label,
+#itu-theme:not([data-color="on"]) .member-heading,
+#itu-theme:not([data-color="on"]) .new-members-heading {color:#ff91df!important;}
+#itu-theme:not([data-color="on"]) .member-number {color:#ffe56b!important;text-shadow:0 0 14px rgba(255,229,107,.28)!important;}
+#itu-theme:not([data-color="on"]) .member-caption {color:#7bf7ff!important;}
+#itu-theme:not([data-color="on"]) .new-member-card {background:linear-gradient(100deg,#31144f,#102d51,#153b3a)!important;border-color:#40dfff!important;}
+#itu-theme:not([data-color="on"]) .new-member-avatar {background:#151c3c!important;border-color:#ff8add!important;}
+#itu-theme:not([data-color="on"]) .new-member-rank {color:#ffdb69!important;}
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap {background:linear-gradient(135deg,#ff5fb7,#ffd85c,#56f2b1,#5dc9ff,#9b7bff)!important;box-shadow:0 0 13px rgba(255,105,215,.25)!important;}
+#itu-theme:not([data-color="on"]) button {background:linear-gradient(100deg,#7c2bdb,#c42a8a,#1e9bd7)!important;border-color:#ff8add!important;color:#fff!important;}
+#itu-theme:not([data-color="on"]) button[data-hover-button]:hover {box-shadow:0 0 14px rgba(255,114,221,.3),0 0 24px rgba(87,192,255,.2)!important;}
+#itu-theme:not([data-color="on"]) .snow-trail {filter:drop-shadow(0 0 5px rgba(255,150,220,.7))!important;}
+#itu-theme .itu-100-banner {
+  text-align:center;position:relative;overflow:hidden;margin:0 0 12px;padding:12px 8px 13px;
+  border:2px solid transparent;border-radius:13px;
+  background:linear-gradient(135deg,#3a125e,#15285c,#0f4947) padding-box,
+             linear-gradient(90deg,#ff54b8,#ffd45b,#65ffb5,#53dfff,#a76bff,#ff54b8) border-box;
+  box-shadow:0 0 15px rgba(255,92,212,.18),inset 0 0 16px rgba(255,255,255,.035);
+}
+#itu-theme .itu-100-sparkles {font-size:16px;letter-spacing:2px;}
+#itu-theme .itu-100-number {font:900 42px/1 Impact,Haettenschweiler,sans-serif;letter-spacing:3px;background:linear-gradient(90deg,#ff62bd,#ffd84d,#64ffc2,#5edaff,#b07aff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#itu-theme .itu-100-title {font-size:12px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 0 9px rgba(255,110,215,.35);}
+#itu-theme .itu-100-subtitle {font-size:8px;letter-spacing:2px;color:#9df7ff;margin-top:5px;}
+#itu-theme[data-color="on"] .itu-100-banner {background:linear-gradient(135deg,#143c26,#351017) padding-box,linear-gradient(90deg,#e6c45b,#c82a43,#2c9d55,#e6c45b) border-box;}
 </style>
 
 <div id="itu-theme" data-color="off"
@@ -709,7 +768,7 @@ style="display:block;width:100%;background:#111;color:#fff;border:1px solid #fff
 <button data-hover-button data-hover-color="#bdeaff" data-hover-border="#ffffff"
 onclick="
 var box=document.getElementById('itu-theme');
-var snow=['⭐️','⛄️','🎁'];
+var snow=['🎈','⛄️','🎉'];
 for(var i=0;i<32;i++){
   (function(){
     var flake=document.createElement('span');
@@ -809,6 +868,11 @@ style="text-align:center;padding:23px 8px;background:linear-gradient(135deg,#111
       <div class="watch-name" data-color-text="#65e99a">@DinoKing1000</div>
     </a>
   </div>
+</div>
+
+<!-- 100 MEMBERS BANNER -->
+<div class="itu-100-banner">
+  <div class="itu-100-number">100 MEMBERS!!!</div>
 </div>
 
 <!-- MEMBER COUNTER -->
@@ -1212,7 +1276,3 @@ setInterval(loadNewestMembers,300000);
   color: #fff !important;
 }
 </style>
-As this conversation gets longer, ChatGPT may lose track of details from earlier in the chat. Upgrade for more context in every conversation.
-
-
-
