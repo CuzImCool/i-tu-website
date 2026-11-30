@@ -9,6 +9,13 @@
 
 
 
+
+
+
+
+
+
+
 <style>
 html, body {
   margin:0!important;
@@ -1274,5 +1281,23 @@ setInterval(loadNewestMembers,300000);
 #itu-theme a:hover, #itu-theme button:hover, #itu-theme [role="button"]:hover {
   background-color: rgba(255,255,255,.08) !important;
   color: #fff !important;
+}
+
+/* FESTIVE CHESS HEADER BOX — keeps the CHESS font exactly as-is */
+#itu-theme:not([data-color="on"]) > div[data-color-bg] {
+  background:linear-gradient(145deg,#090909 0%,#14100b 48%,#080808 100%)!important;
+  border:1px solid transparent!important;
+  border-image:linear-gradient(120deg,#b3263c,#d8b65b,#168344,#d8b65b,#b3263c) 1!important;
+  box-shadow:0 0 8px rgba(184,35,57,.16),0 0 12px rgba(20,128,65,.12),inset 0 0 16px rgba(214,176,78,.04)!important;
+}
+#itu-theme:not([data-color="on"]) > div[data-color-bg]:hover {
+  border-image:linear-gradient(120deg,#d33b52,#f0cf72,#28a75e,#f0cf72,#d33b52) 1!important;
+  box-shadow:0 0 10px rgba(207,43,65,.22),0 0 18px rgba(24,140,72,.17),0 0 22px rgba(218,179,73,.12)!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  box-shadow:0 0 9px rgba(23,130,63,.2),0 0 14px rgba(180,31,50,.16),inset 0 0 15px rgba(214,176,78,.05)!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg]:hover {
+  box-shadow:0 0 12px rgba(23,130,63,.28),0 0 20px rgba(180,31,50,.22),0 0 24px rgba(214,176,78,.14)!important;
 }
 </style>
