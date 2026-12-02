@@ -21,6 +21,19 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style>
 html, body {
   margin:0!important;
@@ -1305,4 +1318,305 @@ setInterval(loadNewestMembers,300000);
 #itu-theme[data-color="on"] > div[data-color-bg]:hover {
   box-shadow:0 0 12px rgba(23,130,63,.28),0 0 20px rgba(180,31,50,.22),0 0 24px rgba(214,176,78,.14)!important;
 }
+
+/* =========================================================
+   MATTE SIX-COLOR PALETTE — preserves the existing layout
+   Off-white / Dusty lavender / Warm taupe
+   Chocolate brown / Caramel / Soft orange
+   ========================================================= */
+:root {
+  --itu-offwhite: #F3F0EC;
+  --itu-lavender: #A4AABB;
+  --itu-taupe: #D5C9BE;
+  --itu-chocolate: #71554A;
+  --itu-caramel: #AF7C5E;
+  --itu-orange: #D38B5A;
+  --itu-ink: #5C463C;
+  --itu-muted: #806B60;
+}
+
+/* The page around the sidebar uses the same soft off-white. */
+html, body {
+  background: var(--itu-offwhite) !important;
+}
+
+/* Normalize inline text colors left in the original markup. */
+#itu-theme [data-color-text],
+#itu-theme [style*="color:"]:not(button):not(a) {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme > div[style*="height:1px"] {
+  background: var(--itu-taupe) !important;
+}
+/* Main surface */
+#itu-theme,
+#itu-theme:not([data-color="on"]),
+#itu-theme[data-color="on"] {
+  background: var(--itu-offwhite) !important;
+  color: var(--itu-ink) !important;
+  border: 1px solid var(--itu-taupe) !important;
+  box-shadow: none !important;
+}
+
+/* Remove all animated frame shine and glowing outlines. */
+#itu-theme::before,
+#itu-theme::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+#itu-snowman-cursor,
+#itu-theme .snow-trail {
+  filter: none !important;
+}
+
+/* Header panel */
+#itu-theme > div[data-color-bg],
+#itu-theme:not([data-color="on"]) > div[data-color-bg],
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  background: var(--itu-lavender) !important;
+  border: 1px solid var(--itu-lavender) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+
+/* Main cards and content panels */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .member-counter,
+#itu-theme .new-members-box,
+#itu-theme .section-panel {
+  background: var(--itu-taupe) !important;
+  border: 1px solid #C4B4A7 !important;
+  color: var(--itu-ink) !important;
+  box-shadow: none !important;
+}
+
+/* Owner/profile accents */
+#itu-theme .hawk-profile {
+  border-top: 3px solid var(--itu-caramel) !important;
+}
+#itu-theme .watch-profile {
+  border-left: 4px solid var(--itu-caramel) !important;
+}
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap {
+  background: var(--itu-chocolate) !important;
+  box-shadow: none !important;
+}
+#itu-theme .hawk-avatar-inner,
+#itu-theme .watch-avatar-inner {
+  background: var(--itu-offwhite) !important;
+  color: var(--itu-chocolate) !important;
+}
+#itu-theme .hawk-name,
+#itu-theme .watch-name,
+#itu-theme .profile-name-link {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme .hawk-owner-label,
+#itu-theme .member-heading,
+#itu-theme .new-members-heading {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+
+/* Member count */
+#itu-theme .member-number {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme .member-caption,
+#itu-theme .member-status,
+#itu-theme .new-member-date,
+#itu-theme .new-members-status {
+  color: var(--itu-muted) !important;
+}
+#itu-theme .member-dot {
+  background: var(--itu-caramel) !important;
+}
+
+/* Newest-member cards */
+#itu-theme .new-members-heading {
+  border-bottom: 1px solid #BCA99A !important;
+}
+#itu-theme .new-member-card {
+  background: var(--itu-offwhite) !important;
+  border: 1px solid #C4B4A7 !important;
+  color: var(--itu-ink) !important;
+  box-shadow: none !important;
+}
+#itu-theme .new-member-avatar {
+  background: var(--itu-caramel) !important;
+  border: 1px solid var(--itu-caramel) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+#itu-theme .new-member-name {
+  color: var(--itu-chocolate) !important;
+}
+#itu-theme .new-member-rank {
+  color: var(--itu-caramel) !important;
+}
+
+/* Matte buttons — warm chocolate with off-white lettering. */
+#itu-theme button,
+#itu-theme a[data-hover-button],
+#itu-theme [role="button"] {
+  background: var(--itu-chocolate) !important;
+  color: var(--itu-offwhite) !important;
+  border: 1px solid var(--itu-chocolate) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transition: transform .2s ease, background-color .2s ease,
+              border-color .2s ease, box-shadow .2s ease !important;
+}
+
+/* Keep a clear hover response without neon/glow. */
+#itu-theme button:hover,
+#itu-theme a[data-hover-button]:hover,
+#itu-theme [role="button"]:hover {
+  background: var(--itu-caramel) !important;
+  color: #FFFFFF !important;
+  border-color: var(--itu-caramel) !important;
+  box-shadow: 0 3px 8px rgba(81, 59, 48, .16) !important;
+  filter: none !important;
+  transform: translateY(-2px) !important;
+}
+#itu-theme button:active,
+#itu-theme a[data-hover-button]:active,
+#itu-theme [role="button"]:active {
+  transform: translateY(0) scale(.985) !important;
+}
+
+/* Subtle card hover: a small lift and a matte shadow only. */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .member-counter,
+#itu-theme .new-members-box,
+#itu-theme .section-panel,
+#itu-theme .new-member-card,
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap,
+#itu-theme .new-member-avatar {
+  transition: transform .2s ease, background-color .2s ease,
+              border-color .2s ease, box-shadow .2s ease !important;
+}
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-member-card:hover {
+  border-color: var(--itu-caramel) !important;
+  box-shadow: 0 3px 9px rgba(81, 59, 48, .12) !important;
+  filter: none !important;
+  transform: translateY(-2px) !important;
+}
+#itu-theme .new-member-card:hover {
+  background: #E9DFD6 !important;
+}
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover {
+  box-shadow: 0 2px 7px rgba(81, 59, 48, .15) !important;
+  filter: none !important;
+  transform: scale(1.04) !important;
+}
+
+/* Keep the CHESS wordmark's existing font and dimensions; only recolor it. */
+#itu-theme .itu-title-main,
+#itu-theme .itu-title-main:hover,
+#itu-theme .itu-title-lockup:hover .itu-title-main {
+  background: none !important;
+  color: var(--itu-chocolate) !important;
+  -webkit-text-fill-color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* The 100-member banner, if present, uses only the same six colors. */
+#itu-theme .itu-100-banner {
+  background: var(--itu-taupe) !important;
+  border: 2px solid var(--itu-caramel) !important;
+  box-shadow: none !important;
+}
+#itu-theme .itu-100-sparkles,
+#itu-theme .itu-100-number {
+  color: var(--itu-chocolate) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme .itu-100-title {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme .itu-100-subtitle {
+  color: var(--itu-muted) !important;
+}
+
+/* The color-toggle keeps its function, but its alternate state stays
+   within the reference palette instead of switching to Christmas colors. */
+#itu-theme[data-color="on"] {
+  background: var(--itu-chocolate) !important;
+  color: var(--itu-offwhite) !important;
+  border-color: var(--itu-caramel) !important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  background: var(--itu-lavender) !important;
+}
+#itu-theme[data-color="on"] .hawk-profile,
+#itu-theme[data-color="on"] .watch-profile,
+#itu-theme[data-color="on"] .member-counter,
+#itu-theme[data-color="on"] .new-members-box,
+#itu-theme[data-color="on"] .section-panel {
+  background: var(--itu-taupe) !important;
+  color: var(--itu-chocolate) !important;
+  border-color: var(--itu-caramel) !important;
+  box-shadow: none !important;
+}
+#itu-theme[data-color="on"] .new-member-card {
+  background: var(--itu-offwhite) !important;
+  border-color: var(--itu-caramel) !important;
+}
+#itu-theme[data-color="on"] .hawk-name,
+#itu-theme[data-color="on"] .watch-name,
+#itu-theme[data-color="on"] .new-member-name,
+#itu-theme[data-color="on"] .member-number,
+#itu-theme[data-color="on"] .hawk-owner-label,
+#itu-theme[data-color="on"] .member-heading,
+#itu-theme[data-color="on"] .new-members-heading {
+  color: var(--itu-chocolate) !important;
+  text-shadow: none !important;
+}
+#itu-theme[data-color="on"] button,
+#itu-theme[data-color="on"] a[data-hover-button],
+#itu-theme[data-color="on"] [role="button"] {
+  background: var(--itu-orange) !important;
+  color: #FFFFFF !important;
+  border-color: var(--itu-orange) !important;
+  box-shadow: none !important;
+}
+#itu-theme[data-color="on"] button:hover,
+#itu-theme[data-color="on"] a[data-hover-button]:hover,
+#itu-theme[data-color="on"] [role="button"]:hover {
+  background: var(--itu-caramel) !important;
+  border-color: var(--itu-chocolate) !important;
+  box-shadow: 0 3px 8px rgba(45, 29, 22, .18) !important;
+}
+#itu-theme[data-color="on"] .itu-100-banner {
+  background: var(--itu-taupe) !important;
+  border-color: var(--itu-orange) !important;
+}
+
 </style>
+
+
+
