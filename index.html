@@ -1322,7 +1322,7 @@ setInterval(loadNewestMembers,300000);
 
 
 <style>
-/* MAIN THEME: chocolate / caramel palette from the previous alternate mode */
+/* MAIN THEME — the six requested colors, balanced across the ORIGINAL layout */
 :root {
   --itu-offwhite:#F3F0EC;
   --itu-lavender:#A4AABB;
@@ -1330,157 +1330,319 @@ setInterval(loadNewestMembers,300000);
   --itu-chocolate:#71554A;
   --itu-caramel:#AF7C5E;
   --itu-orange:#D38B5A;
-  --itu-ink:#5C463C;
+  --itu-ink:#59443B;
   --itu-muted:#806B60;
 }
-html,body { background:var(--itu-offwhite)!important; }
-#itu-theme,
-#itu-theme:not([data-color="on"]) {
-  background:var(--itu-chocolate)!important;
-  color:var(--itu-offwhite)!important;
-  border:1px solid var(--itu-caramel)!important;
+
+/* Off-white is the main canvas — not brown or black. */
+html, body {
+  background:var(--itu-offwhite)!important;
+}
+#itu-theme:not([data-color="on"]),
+#itu-theme:not([data-color="on"]):not([data-color="on"]) {
+  background:var(--itu-offwhite)!important;
+  color:var(--itu-chocolate)!important;
+  border:1px solid var(--itu-taupe)!important;
   box-shadow:none!important;
 }
-#itu-theme::before,#itu-theme::after { display:none!important;content:none!important;animation:none!important; }
-#itu-snowman-cursor,#itu-theme .snow-trail { filter:none!important; }
+#itu-theme:not([data-color="on"])::before,
+#itu-theme:not([data-color="on"])::after {
+  display:none!important;
+  content:none!important;
+  animation:none!important;
+}
+#itu-snowman-cursor,
+#itu-theme:not([data-color="on"]) .snow-trail {
+  filter:none!important;
+}
 
-/* Header stays lavender; all original dimensions and positioning remain intact. */
-#itu-theme > div[data-color-bg] {
+/* Lavender header with a rich chocolate title. */
+#itu-theme:not([data-color="on"]) > div[data-color-bg] {
   background:var(--itu-lavender)!important;
   border:1px solid var(--itu-taupe)!important;
   border-radius:11px!important;
   box-shadow:none!important;
 }
-#itu-theme .hawk-profile,#itu-theme .watch-profile,
-#itu-theme .member-counter,#itu-theme .new-members-box,
-#itu-theme .section-panel {
-  background:var(--itu-taupe)!important;
-  border:1px solid #C4B4A7!important;
-  color:var(--itu-ink)!important;
+#itu-theme:not([data-color="on"]) .itu-title-main,
+#itu-theme:not([data-color="on"]) .itu-title-main:hover {
+  background:none!important;
+  color:var(--itu-chocolate)!important;
+  -webkit-text-fill-color:var(--itu-chocolate)!important;
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+  transform:none!important;
   box-shadow:none!important;
 }
-#itu-theme .hawk-profile { border-top:3px solid var(--itu-caramel)!important; }
-#itu-theme .watch-profile { border-left:4px solid var(--itu-caramel)!important; }
-#itu-theme .hawk-avatar-wrap,#itu-theme .watch-avatar-wrap {
-  background:var(--itu-chocolate)!important;box-shadow:none!important;
-}
-#itu-theme .hawk-avatar-inner,#itu-theme .watch-avatar-inner {
-  background:var(--itu-offwhite)!important;color:var(--itu-chocolate)!important;
-}
-#itu-theme .hawk-name,#itu-theme .watch-name,#itu-theme .profile-name-link,
-#itu-theme .hawk-owner-label,#itu-theme .member-heading,
-#itu-theme .new-members-heading,#itu-theme .member-number,
-#itu-theme .new-member-name { color:var(--itu-chocolate)!important;text-shadow:none!important; }
-#itu-theme .member-caption,#itu-theme .member-status,
-#itu-theme .new-member-date,#itu-theme .new-members-status { color:var(--itu-muted)!important; }
-#itu-theme .member-dot { background:var(--itu-caramel)!important; }
-#itu-theme .new-members-heading { border-bottom:1px solid #BCA99A!important; }
-#itu-theme .new-member-card {
-  background:var(--itu-offwhite)!important;border:1px solid #C4B4A7!important;
-  color:var(--itu-ink)!important;box-shadow:none!important;
-}
-#itu-theme .new-member-avatar {
-  background:var(--itu-caramel)!important;border:1px solid var(--itu-caramel)!important;
-  color:#fff!important;box-shadow:none!important;
-}
-#itu-theme .new-member-rank { color:var(--itu-caramel)!important; }
 
-/* Main-mode buttons: matte chocolate, with a gentle caramel hover. */
-#itu-theme button,#itu-theme a[data-hover-button],#itu-theme [role="button"] {
-  background:var(--itu-chocolate)!important;color:var(--itu-offwhite)!important;
-  border:1px solid var(--itu-caramel)!important;box-shadow:none!important;
-  text-shadow:none!important;filter:none!important;
+/* Warm taupe feature cards; off-white and caramel profile cards. */
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel {
+  background:var(--itu-taupe)!important;
+  border:1px solid #C4B5AA!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .watch-profile {
+  background:var(--itu-offwhite)!important;
+  border:1px solid var(--itu-taupe)!important;
+  border-left:4px solid var(--itu-caramel)!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-counter {
+  background:var(--itu-chocolate)!important;
+  border:1px solid var(--itu-chocolate)!important;
+  color:var(--itu-offwhite)!important;
+  box-shadow:none!important;
+}
+
+/* Text contrast is deliberately warm and readable. */
+#itu-theme:not([data-color="on"]) .hawk-name,
+#itu-theme:not([data-color="on"]) .watch-name,
+#itu-theme:not([data-color="on"]) .profile-name-link,
+#itu-theme:not([data-color="on"]) .hawk-owner-label,
+#itu-theme:not([data-color="on"]) .member-heading,
+#itu-theme:not([data-color="on"]) .new-members-heading,
+#itu-theme:not([data-color="on"]) .new-member-name {
+  color:var(--itu-chocolate)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-number {
+  color:var(--itu-offwhite)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-caption,
+#itu-theme:not([data-color="on"]) .member-status,
+#itu-theme:not([data-color="on"]) .new-member-date,
+#itu-theme:not([data-color="on"]) .new-members-status {
+  color:var(--itu-muted)!important;
+}
+#itu-theme:not([data-color="on"]) .member-counter .member-caption,
+#itu-theme:not([data-color="on"]) .member-counter .member-status,
+#itu-theme:not([data-color="on"]) .member-counter .member-heading {
+  color:var(--itu-taupe)!important;
+}
+#itu-theme:not([data-color="on"]) .member-dot {
+  background:var(--itu-orange)!important;
+}
+#itu-theme:not([data-color="on"]) .new-members-heading {
+  border-bottom:1px solid #BCA99A!important;
+}
+
+/* Caramel member rows with off-white inner cards. */
+#itu-theme:not([data-color="on"]) .new-member-card {
+  background:var(--itu-offwhite)!important;
+  border:1px solid #C4B5AA!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .new-member-avatar {
+  background:var(--itu-caramel)!important;
+  border:1px solid var(--itu-caramel)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .new-member-rank {
+  color:var(--itu-caramel)!important;
+}
+
+/* Chocolate avatar frames; warm cream centers. */
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap {
+  background:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-avatar-inner,
+#itu-theme:not([data-color="on"]) .watch-avatar-inner {
+  background:var(--itu-offwhite)!important;
+  color:var(--itu-chocolate)!important;
+}
+
+/* Matte chocolate buttons. Hover lifts gently and shifts to soft orange. */
+#itu-theme:not([data-color="on"]) button,
+#itu-theme:not([data-color="on"]) a[data-hover-button],
+#itu-theme:not([data-color="on"]) [role="button"] {
+  background:var(--itu-chocolate)!important;
+  color:var(--itu-offwhite)!important;
+  border:1px solid var(--itu-chocolate)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
   transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
-#itu-theme button:hover,#itu-theme a[data-hover-button]:hover,#itu-theme [role="button"]:hover {
-  background:var(--itu-caramel)!important;color:#fff!important;
-  border-color:var(--itu-offwhite)!important;
-  box-shadow:0 3px 8px rgba(45,29,22,.2)!important;
-  filter:none!important;transform:translateY(-2px)!important;
+#itu-theme:not([data-color="on"]) button:hover,
+#itu-theme:not([data-color="on"]) a[data-hover-button]:hover,
+#itu-theme:not([data-color="on"]) [role="button"]:hover {
+  background:var(--itu-orange)!important;
+  color:#fff!important;
+  border-color:var(--itu-orange)!important;
+  box-shadow:0 3px 8px rgba(71,48,37,.18)!important;
+  filter:none!important;
+  transform:translateY(-2px)!important;
 }
-#itu-theme button:active,#itu-theme a[data-hover-button]:active { transform:translateY(0) scale(.985)!important; }
+#itu-theme:not([data-color="on"]) button:active,
+#itu-theme:not([data-color="on"]) a[data-hover-button]:active {
+  transform:translateY(0) scale(.985)!important;
+}
 
-/* Subtle matte hover remains on cards and avatars. */
-#itu-theme .hawk-profile,#itu-theme .watch-profile,#itu-theme .member-counter,
-#itu-theme .new-members-box,#itu-theme .section-panel,#itu-theme .new-member-card,
-#itu-theme .hawk-avatar-wrap,#itu-theme .watch-avatar-wrap,#itu-theme .new-member-avatar {
+/* Soft, matte hover effects on cards and avatars — no glow. */
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .watch-profile,
+#itu-theme:not([data-color="on"]) .member-counter,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel,
+#itu-theme:not([data-color="on"]) .new-member-card,
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap,
+#itu-theme:not([data-color="on"]) .new-member-avatar {
   transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
-#itu-theme .hawk-profile:hover,#itu-theme .watch-profile:hover,#itu-theme .member-counter:hover,
-#itu-theme .new-members-box:hover,#itu-theme .section-panel:hover,#itu-theme .new-member-card:hover {
-  border-color:var(--itu-orange)!important;box-shadow:0 3px 9px rgba(45,29,22,.15)!important;
-  filter:none!important;transform:translateY(-2px)!important;
+#itu-theme:not([data-color="on"]) .hawk-profile:hover,
+#itu-theme:not([data-color="on"]) .watch-profile:hover,
+#itu-theme:not([data-color="on"]) .member-counter:hover,
+#itu-theme:not([data-color="on"]) .new-members-box:hover,
+#itu-theme:not([data-color="on"]) .section-panel:hover,
+#itu-theme:not([data-color="on"]) .new-member-card:hover {
+  border-color:var(--itu-orange)!important;
+  box-shadow:0 3px 9px rgba(71,48,37,.13)!important;
+  filter:none!important;
+  transform:translateY(-2px)!important;
 }
-#itu-theme .new-member-card:hover { background:#E9DFD6!important; }
-#itu-theme .hawk-avatar-wrap:hover,#itu-theme .watch-avatar-wrap:hover,#itu-theme .new-member-avatar:hover {
-  box-shadow:0 2px 7px rgba(45,29,22,.18)!important;filter:none!important;transform:scale(1.04)!important;
+#itu-theme:not([data-color="on"]) .new-member-card:hover {
+  background:#E9DFD6!important;
 }
-#itu-theme .itu-title-main,#itu-theme .itu-title-main:hover {
-  background:none!important;color:var(--itu-chocolate)!important;
-  -webkit-text-fill-color:var(--itu-chocolate)!important;text-shadow:none!important;
-  filter:none!important;animation:none!important;transform:none!important;box-shadow:none!important;
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap:hover,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap:hover,
+#itu-theme:not([data-color="on"]) .new-member-avatar:hover {
+  box-shadow:0 2px 7px rgba(71,48,37,.16)!important;
+  filter:none!important;
+  transform:scale(1.04)!important;
 }
-#itu-theme .itu-100-banner { background:var(--itu-taupe)!important;border:2px solid var(--itu-orange)!important;box-shadow:none!important; }
-#itu-theme .itu-100-sparkles,#itu-theme .itu-100-number,#itu-theme .itu-100-title {
-  color:var(--itu-chocolate)!important;background:none!important;
-  -webkit-text-fill-color:var(--itu-chocolate)!important;text-shadow:none!important;
-}
-#itu-theme .itu-100-subtitle { color:var(--itu-muted)!important; }
 
-/* CHRISTMAS MODE: unmistakably Christmas — evergreen, cranberry red and warm gold. */
+/* The 100 banner uses caramel, taupe and chocolate — not rainbow colors. */
+#itu-theme:not([data-color="on"]) .itu-100-banner {
+  background:var(--itu-caramel)!important;
+  border:2px solid var(--itu-orange)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .itu-100-sparkles,
+#itu-theme:not([data-color="on"]) .itu-100-number,
+#itu-theme:not([data-color="on"]) .itu-100-title {
+  color:var(--itu-offwhite)!important;
+  background:none!important;
+  -webkit-text-fill-color:var(--itu-offwhite)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .itu-100-subtitle {
+  color:#FFF0E5!important;
+}
+
+/* CHRISTMAS MODE — preserved as a separate, unmistakably festive theme. */
 #itu-theme[data-color="on"] {
-  background:#173B2A!important;color:#FFF4DF!important;
-  border:1px solid #C7A65A!important;box-shadow:none!important;
+  background:#173B2A!important;
+  color:#FFF4DF!important;
+  border:1px solid #C7A65A!important;
+  box-shadow:none!important;
 }
 #itu-theme[data-color="on"] > div[data-color-bg] {
-  background:#8F2635!important;border:1px solid #D0AE62!important;box-shadow:none!important;
+  background:#8F2635!important;
+  border:1px solid #D0AE62!important;
+  box-shadow:none!important;
 }
-#itu-theme[data-color="on"] .hawk-profile,#itu-theme[data-color="on"] .watch-profile,
-#itu-theme[data-color="on"] .member-counter,#itu-theme[data-color="on"] .new-members-box,
+#itu-theme[data-color="on"] .hawk-profile,
+#itu-theme[data-color="on"] .watch-profile,
+#itu-theme[data-color="on"] .member-counter,
+#itu-theme[data-color="on"] .new-members-box,
 #itu-theme[data-color="on"] .section-panel {
-  background:#214B35!important;border:1px solid #B99A55!important;color:#FFF4DF!important;box-shadow:none!important;
+  background:#214B35!important;
+  border:1px solid #B99A55!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
 }
 #itu-theme[data-color="on"] .hawk-profile { border-top:3px solid #D4B45F!important; }
 #itu-theme[data-color="on"] .watch-profile { border-left:4px solid #B72F43!important; }
-#itu-theme[data-color="on"] .hawk-avatar-wrap,#itu-theme[data-color="on"] .watch-avatar-wrap {
-  background:#D0AE62!important;box-shadow:none!important;
+#itu-theme[data-color="on"] .hawk-avatar-wrap,
+#itu-theme[data-color="on"] .watch-avatar-wrap {
+  background:#D0AE62!important;
+  box-shadow:none!important;
 }
-#itu-theme[data-color="on"] .hawk-avatar-inner,#itu-theme[data-color="on"] .watch-avatar-inner {
-  background:#173B2A!important;color:#FFF4DF!important;
+#itu-theme[data-color="on"] .hawk-avatar-inner,
+#itu-theme[data-color="on"] .watch-avatar-inner {
+  background:#173B2A!important;
+  color:#FFF4DF!important;
 }
-#itu-theme[data-color="on"] .hawk-name,#itu-theme[data-color="on"] .watch-name,
-#itu-theme[data-color="on"] .profile-name-link,#itu-theme[data-color="on"] .hawk-owner-label,
-#itu-theme[data-color="on"] .member-heading,#itu-theme[data-color="on"] .new-members-heading,
-#itu-theme[data-color="on"] .member-number,#itu-theme[data-color="on"] .new-member-name {
-  color:#FFF0CC!important;text-shadow:none!important;
+#itu-theme[data-color="on"] .hawk-name,
+#itu-theme[data-color="on"] .watch-name,
+#itu-theme[data-color="on"] .profile-name-link,
+#itu-theme[data-color="on"] .hawk-owner-label,
+#itu-theme[data-color="on"] .member-heading,
+#itu-theme[data-color="on"] .new-members-heading,
+#itu-theme[data-color="on"] .member-number,
+#itu-theme[data-color="on"] .new-member-name {
+  color:#FFF0CC!important;
+  text-shadow:none!important;
 }
-#itu-theme[data-color="on"] .member-caption,#itu-theme[data-color="on"] .member-status,
-#itu-theme[data-color="on"] .new-member-date,#itu-theme[data-color="on"] .new-members-status { color:#D8CBAA!important; }
+#itu-theme[data-color="on"] .member-caption,
+#itu-theme[data-color="on"] .member-status,
+#itu-theme[data-color="on"] .new-member-date,
+#itu-theme[data-color="on"] .new-members-status {
+  color:#D8CBAA!important;
+}
 #itu-theme[data-color="on"] .member-dot { background:#D0AE62!important; }
 #itu-theme[data-color="on"] .new-members-heading { border-bottom:1px solid #8F7444!important; }
 #itu-theme[data-color="on"] .new-member-card {
-  background:#8F2635!important;border:1px solid #C6A65B!important;color:#FFF4DF!important;box-shadow:none!important;
+  background:#8F2635!important;
+  border:1px solid #C6A65B!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
 }
 #itu-theme[data-color="on"] .new-member-avatar {
-  background:#173B2A!important;border:1px solid #D0AE62!important;color:#FFF4DF!important;box-shadow:none!important;
+  background:#173B2A!important;
+  border:1px solid #D0AE62!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
 }
 #itu-theme[data-color="on"] .new-member-rank { color:#E2C574!important; }
-#itu-theme[data-color="on"] button,#itu-theme[data-color="on"] a[data-hover-button],
+#itu-theme[data-color="on"] button,
+#itu-theme[data-color="on"] a[data-hover-button],
 #itu-theme[data-color="on"] [role="button"] {
-  background:#9E2638!important;color:#FFF4DF!important;border:1px solid #D6B85F!important;
-  box-shadow:none!important;text-shadow:none!important;
+  background:#9E2638!important;
+  color:#FFF4DF!important;
+  border:1px solid #D6B85F!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
 }
-#itu-theme[data-color="on"] button:hover,#itu-theme[data-color="on"] a[data-hover-button]:hover,
+#itu-theme[data-color="on"] button:hover,
+#itu-theme[data-color="on"] a[data-hover-button]:hover,
 #itu-theme[data-color="on"] [role="button"]:hover {
-  background:#24613D!important;color:#FFF4DF!important;border-color:#E0C875!important;
-  box-shadow:0 3px 8px rgba(0,0,0,.2)!important;transform:translateY(-2px)!important;
+  background:#24613D!important;
+  color:#FFF4DF!important;
+  border-color:#E0C875!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.2)!important;
+  transform:translateY(-2px)!important;
 }
-#itu-theme[data-color="on"] .itu-title-main,#itu-theme[data-color="on"] .itu-title-main:hover {
-  background:none!important;color:#F5D98A!important;-webkit-text-fill-color:#F5D98A!important;
-  text-shadow:none!important;filter:none!important;animation:none!important;
+#itu-theme[data-color="on"] .itu-title-main,
+#itu-theme[data-color="on"] .itu-title-main:hover {
+  background:none!important;
+  color:#F5D98A!important;
+  -webkit-text-fill-color:#F5D98A!important;
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
 }
-#itu-theme[data-color="on"] .itu-100-banner { background:#214B35!important;border:2px solid #D0AE62!important;box-shadow:none!important; }
-#itu-theme[data-color="on"] .itu-100-sparkles,#itu-theme[data-color="on"] .itu-100-number,
-#itu-theme[data-color="on"] .itu-100-title { color:#F5D98A!important;-webkit-text-fill-color:#F5D98A!important;text-shadow:none!important; }
+#itu-theme[data-color="on"] .itu-100-banner {
+  background:#214B35!important;
+  border:2px solid #D0AE62!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .itu-100-sparkles,
+#itu-theme[data-color="on"] .itu-100-number,
+#itu-theme[data-color="on"] .itu-100-title {
+  color:#F5D98A!important;
+  -webkit-text-fill-color:#F5D98A!important;
+  text-shadow:none!important;
+}
 #itu-theme[data-color="on"] .itu-100-subtitle { color:#E4D8B9!important; }
 </style>
