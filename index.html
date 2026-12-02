@@ -34,6 +34,15 @@
 
 
 
+
+
+
+
+
+
+
+
+
 <style>
 html, body {
   margin:0!important;
@@ -1646,3 +1655,64 @@ html, body {
 }
 #itu-theme[data-color="on"] .itu-100-subtitle { color:#E4D8B9!important; }
 </style>
+
+
+<style>
+/* FINAL HOVER CLEANUP — text stays plain; profile cards stay calm. */
+
+/* Text gets a small warm accent on hover — no box or rainbow frame. */
+#itu-theme a:not([data-hover-button]),
+#itu-theme .profile-name-link,
+#itu-theme .hawk-name,
+#itu-theme .watch-name,
+#itu-theme [data-color-text] {
+  transition:color .18s ease, text-decoration-color .18s ease!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+#itu-theme a:not([data-hover-button]):hover,
+#itu-theme .profile-name-link:hover,
+#itu-theme .profile-name-link:hover *,
+#itu-theme .hawk-name:hover,
+#itu-theme .watch-name:hover,
+#itu-theme [data-color-text]:hover {
+  background:transparent!important;
+  border-color:transparent!important;
+  outline:none!important;
+  box-shadow:none!important;
+  color:#B96F43!important;
+  text-decoration:underline!important;
+  text-decoration-color:#D99A68!important;
+  filter:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+
+/* No rainbow frame, glow, border flash, or zoom on profile-card hover. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover {
+  border-color:inherit!important;
+  box-shadow:inherit!important;
+  filter:none!important;
+  transform:none!important;
+}
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover {
+  background:inherit!important;
+  border-color:inherit!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+
+/* Keep the same clean behavior in both regular and Christmas modes. */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap {
+  transition:none!important;
+}
+</style>
+
+
+
