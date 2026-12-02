@@ -1715,4 +1715,64 @@ html, body {
 </style>
 
 
+<style>
+/* DEFINITIVE HOVER CLEANUP — remove all old rainbow/white hover frames. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover,
+#itu-theme > div[data-color-bg]:hover,
+#itu-theme[data-color="on"] > div[data-color-bg]:hover,
+#itu-theme:not([data-color="on"]) > div[data-color-bg]:hover {
+  border-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
 
+/* Keep profile and content cards stationary; no hover frame or zoom. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover,
+#itu-theme > div[data-color-bg]:hover {
+  transform:none!important;
+}
+
+/* Cancel the old universal white glow/background on links and buttons. */
+#itu-theme a:hover,
+#itu-theme button:hover,
+#itu-theme [role="button"]:hover {
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+#itu-theme a:not([data-hover-button]):hover {
+  background:transparent!important;
+}
+
+/* Preserve the intended text-only caramel hover. */
+#itu-theme a:not([data-hover-button]):hover,
+#itu-theme .profile-name-link:hover,
+#itu-theme .profile-name-link:hover *,
+#itu-theme .hawk-name:hover,
+#itu-theme .watch-name:hover,
+#itu-theme [data-color-text]:hover {
+  color:#B96F43!important;
+  text-decoration:underline!important;
+  text-decoration-color:#D99A68!important;
+  text-underline-offset:3px;
+  text-shadow:none!important;
+}
+</style>
