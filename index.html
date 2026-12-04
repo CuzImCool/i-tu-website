@@ -1,4 +1,1790 @@
-<div style="background:#38291f;color:white;padding:25px;text-align:center;border-radius:10px;">
-  <h2>HELLO I-TU!</h2>
-  <p>My custom sidebar is working!</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+html, body {
+  margin:0!important;
+  padding:0!important;
+  background:#050505!important;
+  overflow-x:hidden;
+}
+
+/* SNOWMAN MOUSE CURSOR */
+#itu-theme, #itu-theme *, #itu-theme *::before, #itu-theme *::after {
+  cursor:none!important;
+}
+#itu-snowman-cursor {
+  position:fixed!important;
+  left:0;
+  top:0;
+  z-index:2147483647!important;
+  pointer-events:none!important;
+  display:none;
+  font-size:25px;
+  line-height:1;
+  transform:translate(3px,3px);
+  filter:drop-shadow(0 0 5px #bdeaff);
+  user-select:none!important;
+}
+
+#itu-theme {
+  box-sizing:border-box;
+  width:100%;
+  min-height:100vh;
+  line-height:1.4;
+}
+
+/* SNOW TRAIL */
+.snow-trail {
+  position:fixed!important;
+  z-index:2147483647!important;
+  pointer-events:none!important;
+  font-size:13px;
+  line-height:1;
+  animation:snowTrailFade .85s ease-out forwards;
+}
+@keyframes snowTrailFade {
+  0% {opacity:1;transform:translate(0,0) scale(1)}
+  100% {opacity:0;transform:translate(var(--snow-x),var(--snow-y)) scale(.2)}
+}
+
+/* HOVER EFFECTS */
+#itu-theme a[data-hover-button],
+#itu-theme button[data-hover-button] {
+  transition:all .22s ease;
+}
+#itu-theme a[data-hover-button]:hover,
+#itu-theme button[data-hover-button]:hover {
+  transform:translateY(-2px) scale(1.02);
+  filter:brightness(1.25);
+  box-shadow:0 0 16px var(--hover-glow,#fff),
+             0 0 28px var(--hover-glow,#fff);
+  border-color:var(--hover-border,#fff)!important;
+}
+#itu-theme a[data-hover-button]:active,
+#itu-theme button[data-hover-button]:active {
+  transform:scale(.99);
+}
+
+/* WINTER CONFETTI */
+#itu-theme .itu-cat-rain {
+  position:absolute;
+  top:-40px;
+  z-index:9999;
+  pointer-events:none;
+  animation:ituCatFall linear forwards;
+  line-height:1;
+}
+@keyframes ituCatFall {
+  0% {transform:translateY(-30px) rotate(0);opacity:0}
+  10% {opacity:1}
+  90% {opacity:1}
+  100% {transform:translateY(750px) rotate(360deg);opacity:0}
+}
+
+/* OWNER CARD */
+#itu-theme .hawk-profile {
+  text-align:center;
+  padding:14px 8px;
+  margin-bottom:12px;
+  border:1px solid #777;
+  border-radius:11px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+  transition:all .25s ease;
+}
+#itu-theme .hawk-avatar-wrap {
+  width:78px;
+  height:78px;
+  margin:10px auto;
+  border-radius:50%;
+  padding:3px;
+  background:#555;
+  box-shadow:0 0 9px #fff;
+  transition:all .25s ease;
+}
+#itu-theme .hawk-avatar-wrap:hover {
+  transform:scale(1.09);
+  filter:brightness(1.2);
+  box-shadow:0 0 16px var(--avatar-glow,#fff),
+             0 0 28px var(--avatar-glow,#fff),
+             0 0 45px var(--avatar-glow,#fff);
+}
+#itu-theme .hawk-avatar-inner {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#171717;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-size:34px;
+  font-weight:900;
+  color:#fff;
+}
+#itu-theme #hawk-live-avatar {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+#itu-theme .hawk-name {
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+#itu-theme .hawk-owner-label {
+  font-size:9px;
+  letter-spacing:4px;
+  color:#aaa;
+  margin-bottom:5px;
+}
+
+/* PROFILE CARDS */
+#itu-theme .watch-profile {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:11px;
+  margin-bottom:10px;
+  border:1px solid #777;
+  border-left:4px solid #777;
+  border-radius:9px;
+  background:#111;
+  min-height:82px;
+  box-sizing:border-box;
+  transition:all .25s ease;
+}
+#itu-theme .watch-avatar-wrap {
+  width:64px;
+  height:64px;
+  min-width:64px;
+  border-radius:9px;
+  padding:2px;
+  background:#555;
+  box-shadow:0 0 8px #fff;
+  box-sizing:border-box;
+  transition:all .25s ease;
+}
+#itu-theme .watch-avatar-wrap:hover {
+  transform:scale(1.08);
+  filter:brightness(1.2);
+  box-shadow:0 0 14px var(--avatar-glow,#fff),
+             0 0 26px var(--avatar-glow,#fff),
+             0 0 38px var(--avatar-glow,#fff);
+}
+#itu-theme .watch-avatar-inner {
+  width:100%;
+  height:100%;
+  border-radius:7px;
+  background:#171717;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-size:30px;
+  font-weight:900;
+  color:#fff;
+}
+#itu-theme .watch-avatar-inner img {
+  display:none;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#itu-theme .watch-info {
+  min-width:0;
+  text-align:left;
+}
+#itu-theme .watch-name {
+  font-size:13px;
+  font-weight:900;
+  color:#fff;
+  overflow-wrap:anywhere;
+  line-height:1.3;
+}
+
+/* CLICKABLE NAMES */
+#itu-theme .profile-name-link {
+  display:inline-block;
+  color:inherit;
+  text-decoration:none;
+}
+#itu-theme .profile-name-link:hover {
+  filter:brightness(1.35);
+}
+
+/* MEMBER COUNTER */
+#itu-theme .member-counter {
+  background:#111;
+  border:1px solid #777;
+  border-radius:11px;
+  padding:17px 12px;
+  margin:12px 0;
+  text-align:center;
+  transition:all .25s ease;
+}
+#itu-theme .member-heading {
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:4px;
+  color:#aaa;
+  margin-bottom:9px;
+}
+#itu-theme .member-number {
+  font-size:38px;
+  font-weight:900;
+  line-height:1.15;
+  color:#fff;
+  text-shadow:0 0 12px #fff;
+  transition:all .25s ease;
+}
+#itu-theme .member-caption {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#aaa;
+  margin-top:7px;
+}
+#itu-theme .member-status {
+  font-size:10px;
+  color:#888;
+  margin-top:9px;
+}
+#itu-theme .member-dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#888;
+  margin-right:5px;
+}
+
+/* NEWEST MEMBERS */
+#itu-theme .new-members-box {
+  background:#111;
+  border:1px solid #777;
+  border-radius:11px;
+  padding:13px;
+  margin:12px 0 15px;
+  transition:all .25s ease;
+}
+#itu-theme .new-members-heading {
+  text-align:center;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#fff;
+  padding:3px 0 11px;
+  margin-bottom:11px;
+  border-bottom:1px solid #444;
+}
+#itu-theme .new-member-card {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px;
+  margin-bottom:8px;
+  background:#191919;
+  border:1px solid #444;
+  border-radius:8px;
+  transition:all .2s ease;
+}
+#itu-theme .new-member-card:last-child {
+  margin-bottom:0;
+}
+#itu-theme .new-member-card:hover {
+  transform:translateX(3px);
+  border-color:#aaa;
+  background:#222;
+}
+#itu-theme .new-member-avatar {
+  width:43px;
+  height:43px;
+  min-width:43px;
+  border-radius:8px;
+  background:#292929;
+  border:1px solid #666;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  font-weight:900;
+  color:#fff;
+}
+#itu-theme .new-member-avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+#itu-theme .new-member-info {
+  min-width:0;
+  flex:1;
+}
+#itu-theme .new-member-name {
+  font-size:12px;
+  font-weight:900;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+#itu-theme .new-member-date {
+  font-size:9px;
+  color:#999;
+  margin-top:3px;
+  letter-spacing:1px;
+}
+#itu-theme .new-member-rank {
+  font-size:9px;
+  color:#c9a64b;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+#itu-theme .new-members-status {
+  text-align:center;
+  font-size:10px;
+  color:#999;
+  padding:10px 3px 3px;
+}
+#itu-theme .new-members-status:empty {
+  display:none;
+}
+
+/* GENERAL POLISH */
+#itu-theme .section-panel {
+  background:#111;
+  border:1px solid #777;
+  border-radius:11px;
+  padding:14px;
+  margin-bottom:13px;
+}
+#itu-theme button {
+  font-family:Arial,sans-serif;
+}
+/* PREMIUM WINTER UPGRADE — KEEP ORIGINAL LAYOUT */
+#itu-theme {
+  --silver:#d9e5f1;
+  --silver-soft:#8295a9;
+  --panel:#0c1015;
+  --panel-edge:#3c4856;
+  position:relative;
+  border:1px solid #718092!important;
+  border-radius:16px!important;
+  background:#05070a!important;
+  box-shadow:inset 0 0 24px rgba(180,205,230,.045),0 0 20px rgba(190,215,240,.09)!important;
+  overflow:hidden;
+}
+#itu-theme::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 65%,#f2f8ff 76%,#8da6c2 83%,transparent 94% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:ituSilverOrbit 5s linear infinite;
+  opacity:.8;
+}
+@keyframes ituSilverOrbit {to{transform:rotate(360deg)}}
+#itu-theme::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(115deg,transparent 0%,rgba(215,232,255,.025) 35%,rgba(215,232,255,.10) 50%,rgba(215,232,255,.025) 65%,transparent 100%);
+  background-size:220% 100%;
+  animation:ituFrameShine 7s ease-in-out infinite;
+}
+@keyframes ituFrameShine {0%,100%{background-position:150% 0}50%{background-position:-50% 0}}
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .member-counter,
+#itu-theme .new-members-box,
+#itu-theme .section-panel {
+  background:linear-gradient(145deg,#111820,#090c10 70%,#10151c)!important;
+  border-color:#394654!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 6px 18px rgba(0,0,0,.28);
+}
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .new-members-box:hover {
+  border-color:#a8b8c9!important;
+  box-shadow:0 0 14px rgba(180,205,230,.09),inset 0 1px 0 rgba(255,255,255,.06);
+}
+#itu-theme .hawk-profile {border-radius:13px;padding:17px 10px;}
+#itu-theme .hawk-owner-label,#itu-theme .member-heading,#itu-theme .new-members-heading {
+  color:#b6c5d6!important;
+  text-shadow:0 0 10px rgba(180,205,230,.12);
+}
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap {
+  background:linear-gradient(135deg,#e6edf5,#596a7d,#d2deeb)!important;
+  box-shadow:0 0 10px rgba(205,225,245,.2)!important;
+}
+#itu-theme .hawk-avatar-inner,#itu-theme .watch-avatar-inner {background:#080c11;}
+#itu-theme .hawk-name,#itu-theme .watch-name,#itu-theme .new-member-name {letter-spacing:.4px;}
+#itu-theme .watch-profile {border-left-color:#91a5ba!important;border-radius:11px;}
+#itu-theme .member-counter {padding:20px 12px;border-radius:13px;}
+#itu-theme .member-number {color:#e5edf6!important;text-shadow:0 0 14px rgba(190,215,240,.22)!important;}
+#itu-theme .new-members-box {border-radius:13px;}
+#itu-theme .new-member-card {background:linear-gradient(100deg,#131a22,#0c1117)!important;border-color:#303c49!important;}
+#itu-theme .new-member-card:hover {background:#18212b!important;border-color:#8799ad!important;box-shadow:0 0 12px rgba(180,205,230,.07);}
+#itu-theme .new-member-avatar {background:#0b1118;border-color:#64768a;box-shadow:0 0 9px rgba(180,205,230,.08);}
+#itu-theme .new-member-rank {color:#c5d3e1!important;}
+#itu-theme button {border-radius:10px!important;border-color:#718092!important;background:linear-gradient(180deg,#1b232d,#0c1015)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);letter-spacing:1.8px;}
+#itu-theme button[data-hover-button]:hover {box-shadow:0 0 12px rgba(190,215,240,.18),0 0 24px rgba(190,215,240,.08)!important;}
+#itu-theme [data-color-text] {transition:color .3s,text-shadow .3s;}
+#itu-theme a {transition:all .2s ease;}
+#itu-theme .snow-trail {filter:drop-shadow(0 0 4px rgba(200,230,255,.65));}
+#itu-snowman-cursor {filter:drop-shadow(0 0 7px rgba(205,230,255,.75))!important;}
+
+
+/* COMPACT PREMIUM SIZE TUNING */
+#itu-theme { padding:12px!important; min-height:auto!important; }
+#itu-theme > div:first-child { padding:8px 0 12px!important; }
+#itu-theme > div:first-child [data-color-text] { font-size:23px!important; letter-spacing:3px!important; }
+#itu-theme .hawk-profile { padding:11px 7px!important; margin-bottom:9px!important; }
+#itu-theme .hawk-avatar-wrap { width:62px!important; height:62px!important; margin:7px auto!important; }
+#itu-theme .hawk-avatar-inner { font-size:28px!important; }
+#itu-theme .hawk-name { font-size:15px!important; letter-spacing:1px!important; }
+#itu-theme .hawk-owner-label { font-size:8px!important; letter-spacing:3px!important; }
+#itu-theme .watch-profile { gap:9px!important; padding:8px!important; margin-bottom:8px!important; min-height:65px!important; }
+#itu-theme .watch-avatar-wrap { width:50px!important; height:50px!important; min-width:50px!important; }
+#itu-theme .watch-avatar-inner { font-size:24px!important; }
+#itu-theme .watch-name { font-size:11px!important; }
+#itu-theme .member-counter { padding:14px 10px!important; margin:9px 0!important; }
+#itu-theme .member-heading { font-size:9px!important; letter-spacing:3px!important; margin-bottom:6px!important; }
+#itu-theme .member-number { font-size:31px!important; }
+#itu-theme .member-caption { font-size:8px!important; letter-spacing:2px!important; margin-top:5px!important; }
+#itu-theme .member-status { font-size:9px!important; margin-top:6px!important; }
+#itu-theme .new-members-box { padding:10px!important; margin:9px 0 12px!important; }
+#itu-theme .new-members-heading { font-size:10px!important; letter-spacing:2px!important; padding:2px 0 8px!important; margin-bottom:8px!important; }
+#itu-theme .new-member-card { gap:8px!important; padding:7px!important; margin-bottom:6px!important; }
+#itu-theme .new-member-avatar { width:35px!important; height:35px!important; min-width:35px!important; font-size:16px!important; }
+#itu-theme .new-member-name { font-size:10px!important; }
+#itu-theme .new-member-date { font-size:8px!important; margin-top:2px!important; letter-spacing:.5px!important; }
+#itu-theme .new-member-rank { font-size:8px!important; }
+#itu-theme .new-members-status { font-size:9px!important; padding:7px 2px 2px!important; }
+#itu-theme a[data-hover-button], #itu-theme button[data-hover-button] { padding:8px 3px!important; font-size:10px!important; }
+#itu-snowman-cursor { font-size:22px!important; }
+
+/* CLEANER HEADER WORDMARK */
+#itu-theme .itu-title-lockup { text-align:center; padding:2px 0 0; overflow:hidden; }
+#itu-theme .itu-title-main {
+  position:relative;
+  display:inline-block;
+  font-family:Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size:clamp(42px, 11vw, 58px);
+  font-weight:900;
+  letter-spacing:2px;
+  line-height:1;
+  color:#e5dfd1!important;
+  background:linear-gradient(180deg,#fff9ed 0%,#d8d2c6 24%,#9e998f 48%,#e7e0d2 62%,#a39d91 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:2px 2px 0 #292724, 3px 4px 0 #111, 0 0 12px rgba(218,207,180,.10);
+  filter:drop-shadow(0 2px 1px #000);
+}
+#itu-theme .itu-title-main::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.02) 38%,rgba(255,248,226,.72) 50%,rgba(255,255,255,.06) 61%,transparent 78%);
+  background-size:220% 100%;
+  background-position:200% 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:itu-title-sweep 6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes itu-title-sweep { 0%,18%{background-position:200% 0;} 58%,100%{background-position:-40% 0;} }
+
+/* ================= BLACK / WHITE MAIN THEME ================= */
+#itu-theme {
+  --v-ink:#000; --v-paper:#f2f2f2; --v-dark:#080808; --v-brown:#202020;
+  --v-gold:#d8d8d8; --v-muted:#a8a8a8;
+  background:radial-gradient(ellipse at top,#202020 0%,#0b0b0b 48%,#000 100%)!important;
+  color:var(--v-paper)!important; border:1px solid #d0d0d0!important;
+  box-shadow:inset 0 0 28px rgba(255,255,255,.035),0 0 18px rgba(0,0,0,.65)!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+}
+#itu-theme::before { background:conic-gradient(from 0deg,transparent 0 65%,#fff 76%,#777 83%,transparent 94% 100%)!important; opacity:.38!important; }
+#itu-theme::after { background:linear-gradient(110deg,transparent,rgba(255,255,255,.035),transparent)!important; }
+#itu-theme .itu-title-main {
+  background:linear-gradient(180deg,#fff,#d8d8d8 42%,#777 72%,#eee)!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:2px 2px 0 #101010,3px 4px 0 #030303,0 0 9px rgba(255,255,255,.12)!important;
+  font-family:'Georgia',serif!important; letter-spacing:5px!important;
+}
+#itu-theme .hawk-profile,#itu-theme .watch-profile,#itu-theme .member-counter,
+#itu-theme .new-members-box,#itu-theme .section-panel {
+  background:linear-gradient(145deg,#202020,#0b0b0b 70%,#171717)!important;
+  border-color:#555!important; color:#eee!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 14px rgba(0,0,0,.4)!important;
+}
+#itu-theme .new-member-card { background:linear-gradient(110deg,#1b1b1b,#080808)!important; border-color:#444!important; }
+#itu-theme .new-member-avatar { background:#080808!important; border-color:#666!important; }
+#itu-theme .hawk-owner-label,#itu-theme .member-heading,#itu-theme .new-members-heading { color:#ccc!important; }
+#itu-theme .hawk-name,#itu-theme .watch-name,#itu-theme .new-member-name,#itu-theme .member-number { color:#f2f2f2!important; text-shadow:0 0 7px rgba(255,255,255,.10)!important; }
+#itu-theme .member-caption,#itu-theme .member-status,#itu-theme .new-member-date,#itu-theme .new-members-status { color:#aaa!important; }
+#itu-theme button { background:linear-gradient(180deg,#303030,#101010)!important; color:#eee!important; border:1px solid #777!important; font-family:Georgia,serif!important; letter-spacing:1.3px!important; }
+#itu-theme button[data-hover-button]:hover { box-shadow:0 0 10px rgba(255,255,255,.18),0 0 18px rgba(255,255,255,.07)!important; }
+#itu-theme .hawk-avatar-wrap,#itu-theme .watch-avatar-wrap { background:linear-gradient(135deg,#eee,#444,#bbb)!important; box-shadow:0 0 7px rgba(255,255,255,.12)!important; }
+#itu-theme .watch-profile { border-left-color:#aaa!important; }
+#itu-theme .new-member-rank { color:#ccc!important; }
+
+/* Christmas mode: CSS recolors every surface, text, border, glow, and button */
+#itu-theme[data-color="on"] { background:radial-gradient(ellipse at top,#173a23,#170b0c 68%,#080807)!important; color:#f4e7c5!important; border-color:#c8a65a!important; box-shadow:0 0 18px rgba(19,111,53,.3),0 0 30px rgba(132,18,38,.18)!important; }
+#itu-theme[data-color="on"]::before { background:conic-gradient(from 0deg,transparent 0 65%,#f2d27a 76%,#b52038 83%,#138044 90%,transparent 96%)!important; opacity:.9!important; }
+#itu-theme[data-color="on"]::after { background:linear-gradient(110deg,transparent,rgba(255,215,120,.07),transparent)!important; }
+#itu-theme[data-color="on"] .itu-title-main { background:linear-gradient(180deg,#fff1bc,#d6b458 40%,#a82137 65%,#52b46b)!important; -webkit-text-fill-color:transparent!important; text-shadow:2px 2px 0 #260b0e,3px 4px 0 #090704,0 0 12px rgba(212,170,70,.22)!important; }
+#itu-theme[data-color="on"] .hawk-profile,#itu-theme[data-color="on"] .watch-profile,
+#itu-theme[data-color="on"] .member-counter,#itu-theme[data-color="on"] .new-members-box,
+#itu-theme[data-color="on"] .section-panel { background:linear-gradient(145deg,#123a24,#250d13 65%,#123a24)!important; border-color:#c5a454!important; color:#f4e7c5!important; box-shadow:inset 0 1px 0 rgba(255,230,170,.07),0 0 12px rgba(17,108,50,.12)!important; }
+#itu-theme[data-color="on"] .new-member-card { background:linear-gradient(110deg,#17452b,#2c1118)!important; border-color:#936f39!important; }
+#itu-theme[data-color="on"] .new-member-avatar { background:#102c1c!important; border-color:#b28b43!important; }
+#itu-theme[data-color="on"] .hawk-owner-label,#itu-theme[data-color="on"] .member-heading,#itu-theme[data-color="on"] .new-members-heading { color:#e0bd69!important; }
+#itu-theme[data-color="on"] .hawk-name,#itu-theme[data-color="on"] .watch-name,#itu-theme[data-color="on"] .new-member-name,#itu-theme[data-color="on"] .member-number { color:#fff0c8!important; text-shadow:0 0 9px rgba(20,145,70,.25),0 0 13px rgba(172,20,44,.15)!important; }
+#itu-theme[data-color="on"] .member-caption,#itu-theme[data-color="on"] .member-status,#itu-theme[data-color="on"] .new-member-date,#itu-theme[data-color="on"] .new-members-status { color:#c5b18c!important; }
+#itu-theme[data-color="on"] button { background:linear-gradient(90deg,#9e1d32,#116b38,#9e1d32)!important; color:#fff0c8!important; border-color:#d8b861!important; box-shadow:inset 0 1px 0 rgba(255,239,190,.12)!important; }
+#itu-theme[data-color="on"] .hawk-avatar-wrap,#itu-theme[data-color="on"] .watch-avatar-wrap { background:linear-gradient(135deg,#d6b65b,#b21f36,#137b42)!important; box-shadow:0 0 12px rgba(22,126,62,.3),0 0 20px rgba(171,27,47,.18)!important; }
+#itu-theme[data-color="on"] .watch-profile { border-left-color:#b21f36!important; }
+#itu-theme[data-color="on"] .new-member-rank { color:#e0bd69!important; }
+#itu-theme[data-color="on"] .snow-trail { filter:drop-shadow(0 0 5px rgba(255,235,185,.7))!important; }
+
+
+/* FINAL CLEANUP — consistent black-and-white theme, real button hover, stable title */
+#itu-theme::before, #itu-theme::after,
+#itu-theme .itu-title-main::before, #itu-theme .itu-title-main::after {
+  display:none!important; content:none!important; animation:none!important;
+}
+
+/* Keep CHESS lettering unchanged in both modes, including hover */
+#itu-theme .itu-title-main,
+#itu-theme .itu-title-main:hover,
+#itu-theme[data-color="on"] .itu-title-main,
+#itu-theme[data-color="on"] .itu-title-main:hover {
+  display:inline-block!important;
+  background:none!important;
+  color:#eee!important;
+  -webkit-text-fill-color:#eee!important;
+  text-shadow:1px 1px 0 #111, 0 0 7px rgba(255,255,255,.12)!important;
+  filter:none!important; transform:none!important; box-shadow:none!important;
+  user-select:none!important; -webkit-user-select:none!important;
+}
+/* Title panel matches the vintage card surfaces */
+#itu-theme .itu-title-lockup {
+  text-align:center!important; padding:2px 0 0!important; overflow:hidden!important;
+}
+#itu-theme > div[data-color-bg] {
+  background:linear-gradient(145deg,#202020,#0b0b0b 70%,#171717)!important;
+  border:1px solid #555!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 14px rgba(0,0,0,.4)!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  background:linear-gradient(145deg,#123a24,#250d13 65%,#123a24)!important;
+  border-color:#c5a454!important;
+}
+/* Buttons: no gray flash; a controlled white/silver hover */
+#itu-theme button,
+#itu-theme a[data-hover-button] {
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease!important;
+  transform:none!important;
+  outline:none!important;
+}
+#itu-theme button:hover,
+#itu-theme a[data-hover-button]:hover {
+  background:linear-gradient(180deg,#383838,#171717)!important;
+  color:#fff!important;
+  border-color:#ddd!important;
+  box-shadow:0 0 8px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  transform:translateY(-1px)!important;
+  filter:none!important;
+}
+#itu-theme button:active,
+#itu-theme a[data-hover-button]:active { transform:translateY(0) scale(.985)!important; }
+#itu-theme[data-color="on"] button:hover,
+#itu-theme[data-color="on"] a[data-hover-button]:hover {
+  background:linear-gradient(90deg,#791c27,#16472a,#791c27)!important;
+  color:#fff0c8!important; border-color:#e0bd69!important;
+  box-shadow:0 0 9px rgba(201,166,74,.22)!important;
+}
+/* Keep cards and avatar hover effects from flashing gray */
+#itu-theme .hawk-avatar-wrap:hover,#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .profile-name-link:hover,#itu-theme .new-member-card:hover,
+#itu-theme .hawk-profile:hover,#itu-theme .watch-profile:hover,
+#itu-theme .member-counter:hover,#itu-theme .new-members-box:hover {
+  filter:none!important; background-color:inherit!important; color:inherit!important;
+}
+#itu-theme .new-member-card:hover { background:linear-gradient(110deg,#292929,#101010)!important; border-color:#888!important; box-shadow:0 0 8px rgba(255,255,255,.10)!important; }
+#itu-theme[data-color="on"] .new-member-card:hover { background:linear-gradient(110deg,#17452b,#2c1118)!important; border-color:#c5a454!important; }
+
+/* COLORFUL PARTY THEME — main mode */
+#itu-theme:not([data-color="on"]) {
+  background:radial-gradient(ellipse at 12% 0%,#452078 0%,#151029 35%,#07070d 78%,#030305 100%)!important;
+  color:#fff!important;
+  border-color:#ff65d8!important;
+  box-shadow:0 0 18px rgba(255,76,210,.2),inset 0 0 30px rgba(74,91,255,.08)!important;
+}
+#itu-theme:not([data-color="on"]) .itu-title-main {
+  background:linear-gradient(90deg,#ff4fa3,#ffbd45,#72ff88,#4de1ff,#a678ff,#ff4fa3)!important;
+  background-size:300% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  animation:ituRainbow 6s linear infinite;
+}
+@keyframes ituRainbow {to{background-position:300% 0}}
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .watch-profile,
+#itu-theme:not([data-color="on"]) .member-counter,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel {
+  background:linear-gradient(140deg,rgba(77,33,122,.8),rgba(14,17,43,.95),rgba(18,54,80,.8))!important;
+  border-color:#8e62ff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 12px rgba(111,87,255,.11)!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-owner-label,
+#itu-theme:not([data-color="on"]) .member-heading,
+#itu-theme:not([data-color="on"]) .new-members-heading {color:#ff91df!important;}
+#itu-theme:not([data-color="on"]) .member-number {color:#ffe56b!important;text-shadow:0 0 14px rgba(255,229,107,.28)!important;}
+#itu-theme:not([data-color="on"]) .member-caption {color:#7bf7ff!important;}
+#itu-theme:not([data-color="on"]) .new-member-card {background:linear-gradient(100deg,#31144f,#102d51,#153b3a)!important;border-color:#40dfff!important;}
+#itu-theme:not([data-color="on"]) .new-member-avatar {background:#151c3c!important;border-color:#ff8add!important;}
+#itu-theme:not([data-color="on"]) .new-member-rank {color:#ffdb69!important;}
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap {background:linear-gradient(135deg,#ff5fb7,#ffd85c,#56f2b1,#5dc9ff,#9b7bff)!important;box-shadow:0 0 13px rgba(255,105,215,.25)!important;}
+#itu-theme:not([data-color="on"]) button {background:linear-gradient(100deg,#7c2bdb,#c42a8a,#1e9bd7)!important;border-color:#ff8add!important;color:#fff!important;}
+#itu-theme:not([data-color="on"]) button[data-hover-button]:hover {box-shadow:0 0 14px rgba(255,114,221,.3),0 0 24px rgba(87,192,255,.2)!important;}
+#itu-theme:not([data-color="on"]) .snow-trail {filter:drop-shadow(0 0 5px rgba(255,150,220,.7))!important;}
+#itu-theme .itu-100-banner {
+  text-align:center;position:relative;overflow:hidden;margin:0 0 12px;padding:12px 8px 13px;
+  border:2px solid transparent;border-radius:13px;
+  background:linear-gradient(135deg,#3a125e,#15285c,#0f4947) padding-box,
+             linear-gradient(90deg,#ff54b8,#ffd45b,#65ffb5,#53dfff,#a76bff,#ff54b8) border-box;
+  box-shadow:0 0 15px rgba(255,92,212,.18),inset 0 0 16px rgba(255,255,255,.035);
+}
+#itu-theme .itu-100-sparkles {font-size:16px;letter-spacing:2px;}
+#itu-theme .itu-100-number {font:900 42px/1 Impact,Haettenschweiler,sans-serif;letter-spacing:3px;background:linear-gradient(90deg,#ff62bd,#ffd84d,#64ffc2,#5edaff,#b07aff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#itu-theme .itu-100-title {font-size:12px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 0 9px rgba(255,110,215,.35);}
+#itu-theme .itu-100-subtitle {font-size:8px;letter-spacing:2px;color:#9df7ff;margin-top:5px;}
+#itu-theme[data-color="on"] .itu-100-banner {background:linear-gradient(135deg,#143c26,#351017) padding-box,linear-gradient(90deg,#e6c45b,#c82a43,#2c9d55,#e6c45b) border-box;}
+</style>
+
+<div id="itu-theme" data-color="off"
+style="position:relative;background:#050505;color:#fff;padding:15px;border:1px solid #888;border-radius:14px;font-family:Arial,sans-serif;">
+
+<!-- CHRISTMAS COLOR BUTTON -->
+
+<button onclick="
+var b=document.getElementById('itu-theme');
+var on=b.getAttribute('data-color')!=='on';
+b.setAttribute('data-color',on?'on':'off');
+
+b.style.background=on?'linear-gradient(145deg,#071b10,#180609,#071b10)':'#050505';
+b.style.borderColor=on?'#c9a64b':'#718092';
+b.style.boxShadow=on?'0 0 18px #176b37,0 0 32px #8b1525':'inset 0 0 24px rgba(180,205,230,.045),0 0 20px rgba(190,215,240,.09)';
+
+b.querySelectorAll('[data-color-bg]').forEach(function(e){
+e.style.background=on?e.getAttribute('data-color-bg'):e.getAttribute('data-bw-bg');
+});
+
+b.querySelectorAll('[data-color-border]').forEach(function(e){
+e.style.borderColor=on?e.getAttribute('data-color-border'):'#888';
+});
+
+b.querySelectorAll('[data-color-text]').forEach(function(e){
+e.style.color=on?e.getAttribute('data-color-text'):'#fff';
+});
+
+b.querySelectorAll('[data-color-shadow]').forEach(function(e){
+e.style.textShadow=on?e.getAttribute('data-color-shadow'):'none';
+});
+
+b.querySelectorAll('[data-hover-button]').forEach(function(e){
+e.style.setProperty('--hover-glow',on?e.getAttribute('data-hover-color'):'#fff');
+e.style.setProperty('--hover-border',on?e.getAttribute('data-hover-border'):'#fff');
+});
+
+b.querySelectorAll('.hawk-avatar-wrap,.watch-avatar-wrap').forEach(function(r){
+r.style.background=on?'linear-gradient(135deg,#d51d36,#087a3c,#d5ad45)':'#555';
+r.style.setProperty('--avatar-glow',on?'#28c76f':'#fff');
+r.style.boxShadow=on?'0 0 18px #087a3c,0 0 30px #b51c32':'0 0 9px #fff';
+});
+
+b.querySelectorAll('.hawk-profile,.watch-profile,.member-counter,.new-members-box').forEach(function(p){
+p.style.background=on?'linear-gradient(145deg,#102719,#210c12,#102719)':'#111';
+p.style.borderColor=on?'#c9a64b':'#777';
+});
+
+b.querySelectorAll('.watch-profile').forEach(function(p){
+p.style.borderLeftColor=on?'#c91f36':'#777';
+});
+
+b.querySelectorAll('.new-member-card').forEach(function(p){
+p.style.background=on?'linear-gradient(145deg,#153321,#291016)':'#191919';
+p.style.borderColor=on?'#8b743d':'#444';
+});
+
+var number=b.querySelector('.member-number');
+if(number){
+number.style.color=on?'#65e99a':'#fff';
+number.style.textShadow=on?'0 0 12px #087a3c,0 0 20px #b51c32':'0 0 12px #fff';
+}
+
+b.querySelectorAll('.member-dot').forEach(function(d){
+d.style.background=on?'#28c76f':'#888';
+});
+
+this.innerHTML=on?' CHRISTMAS MODE ON ':'✦ TURN ON COLOR';
+this.style.background=on?'linear-gradient(90deg,#a9142b,#087a3c,#a9142b)':'#111';
+this.style.color='#fff';
+this.style.borderColor=on?'#d5ad45':'#fff';
+"
+style="display:block;width:100%;background:#111;color:#fff;border:1px solid #fff;border-radius:9px;padding:12px;margin-bottom:10px;font-weight:bold;letter-spacing:2px;">
+✦ TURN ON COLOR
+</button>
+
+<!-- SNOWMAN BUTTON -->
+
+<button data-hover-button data-hover-color="#bdeaff" data-hover-border="#ffffff"
+onclick="
+var box=document.getElementById('itu-theme');
+var snow=['🎈'];
+for(var i=0;i<32;i++){
+(function(){
+ var flake=document.createElement('span');
+ flake.className='itu-cat-rain';
+ flake.textContent=snow[Math.floor(Math.random()*snow.length)];
+ flake.style.left=(Math.random()*92)+'%';
+ flake.style.fontSize=(18+Math.random()*20)+'px';
+ flake.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+ flake.style.animationDelay=(Math.random()*1.8)+'s';
+ box.appendChild(flake);
+ setTimeout(function(){flake.remove()},7500);
+})();
+}
+"
+style="--hover-glow:#fff;--hover-border:#fff;display:block;width:100%;background:#171717;color:#fff;border:1px solid #888;border-radius:9px;padding:11px;margin-bottom:14px;font-size:20px;">
+🎈
+</button>
+
+<!-- HEADER -->
+
+<div data-color-bg="linear-gradient(135deg,#0d572d,#7b1425,#0d572d)"
+data-bw-bg="linear-gradient(135deg,#111,#222,#080808)"
+style="text-align:center;padding:23px 8px;background:linear-gradient(135deg,#111,#222,#080808);border:1px solid #777;border-radius:11px;margin-bottom:14px;">
+
+<div class="itu-title-lockup">
+  <div class="itu-title-main">CHESS</div>
 </div>
+</div>
+
+<!-- OWNER PROFILE -->
+
+<div class="hawk-profile">
+  <div class="hawk-owner-label" data-color-text="#65e99a">✦ OWNER ✦</div>
+  <div class="hawk-avatar-wrap">
+    <div class="hawk-avatar-inner">
+      <span id="hawk-avatar-fallback">H</span>
+      <img id="hawk-live-avatar" alt="Owner profile picture">
+    </div>
+  </div>
+  <a class="profile-name-link" href="https://www.chess.com/member/i-am-hawk" target="_blank">
+    <div class="hawk-name" data-color-text="#e9c66a" data-color-shadow="0 0 12px #087a3c">@I-Am-Hawk</div>
+  </a>
+</div>
+
+<!-- WATCHANDLEARN101 -->
+
+<div class="watch-profile" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+  <div class="watch-avatar-wrap">
+    <div class="watch-avatar-inner">
+      <span id="watch-avatar-fallback">W</span>
+      <img id="watch-live-avatar" alt="WatchandLearn101 profile picture">
+    </div>
+  </div>
+  <div class="watch-info">
+    <a class="profile-name-link" href="https://www.chess.com/member/watchandlearn101" target="_blank">
+      <div class="watch-name" data-color-text="#65e99a">@WatchandLearn101</div>
+    </a>
+  </div>
+</div>
+
+<!-- LOWKBADMOVE -->
+
+<div class="watch-profile" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+  <div class="watch-avatar-wrap">
+    <div class="watch-avatar-inner">
+      <span id="lowk-avatar-fallback">L</span>
+      <img id="lowk-live-avatar" alt="LowkBadMove profile picture">
+    </div>
+  </div>
+  <div class="watch-info">
+    <a class="profile-name-link" href="https://www.chess.com/member/lowkbadmove" target="_blank">
+      <div class="watch-name" data-color-text="#65e99a">@LowkBadMove</div>
+    </a>
+  </div>
+</div>
+
+<!-- K1NGSLAYER01 -->
+
+<div class="watch-profile" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+  <div class="watch-avatar-wrap">
+    <div class="watch-avatar-inner">
+      <span id="kingslayer-avatar-fallback">K</span>
+      <img id="kingslayer-live-avatar" alt="K1ngSlayer01 profile picture">
+    </div>
+  </div>
+  <div class="watch-info">
+    <a class="profile-name-link" href="https://www.chess.com/member/k1ngslayer01" target="_blank" rel="noopener noreferrer">
+      <div class="watch-name" data-color-text="#65e99a">@K1ngSlayer01</div>
+    </a>
+  </div>
+</div>
+
+<!-- DINOKING1000 -->
+
+<div class="watch-profile" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+  <div class="watch-avatar-wrap">
+    <div class="watch-avatar-inner">
+      <img src="data:image/png;base64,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" alt="DinoKing1000 profile picture" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:7px;">
+    </div>
+  </div>
+  <div class="watch-info">
+    <a class="profile-name-link" href="https://www.chess.com/member/dinoking1000" target="_blank" rel="noopener noreferrer">
+      <div class="watch-name" data-color-text="#65e99a">@DinoKing1000</div>
+    </a>
+  </div>
+</div>
+
+<!-- 100 MEMBERS BANNER -->
+
+<div class="itu-100-banner">
+  <div class="itu-100-number">100 MEMBERS!!!</div>
+</div>
+
+<!-- MEMBER COUNTER -->
+
+<div class="member-counter" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+  <div class="member-heading" data-color-text="#65e99a">✦ CLUB MEMBERS ✦</div>
+  <div class="member-number" id="itu-member-count">...</div>
+  <div class="member-caption" data-color-text="#e9c66a">COUNTING</div>
+  <div class="member-status">
+    <span class="member-dot" id="itu-member-dot"></span>
+    <span id="itu-member-status">Connecting to Chess.com...</span>
+  </div>
+</div>
+
+<!-- NEWEST MEMBERS LIST -->
+
+<div class="new-members-box" data-color-bg="linear-gradient(145deg,#102719,#210c12,#102719)" data-bw-bg="#111" data-color-border="#c9a64b">
+
+  <div class="new-members-heading" data-color-text="#e9c66a">
+    ✦ NEWEST MEMBERS ✦
+  </div>
+
+  <div id="itu-new-members">
+    <div class="new-members-status">Loading newest members...</div>
+  </div>
+
+  <div class="new-members-status" id="itu-new-members-status">
+    Connecting to Chess.com...
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<div data-color-text="#e9c66a" style="text-align:center;padding:10px;color:#ccc;font-size:13px;font-style:italic;">
+&ldquo;Meow Meeeeow&rdquo; &nbsp;- once said by a hungry cat
+</div>
+
+<div style="height:1px;background:#777;margin:6px 0 12px;"></div>
+
+<div style="text-align:center;color:#aaa;font-size:9px;letter-spacing:4px;">
+C H E S S &bull; E S T . 2 0 2 6
+</div>
+
+<!-- COPY CLUB LINK -->
+
+<button data-hover-button data-hover-color="#168b48" data-hover-border="#65e99a"
+onclick="
+var link='https://www.chess.com/club/i-tu';
+var temp=document.createElement('textarea');
+temp.value=link;
+temp.style.position='fixed';
+temp.style.left='-9999px';
+document.body.appendChild(temp);
+temp.select();
+try {
+var success=document.execCommand('copy');
+this.innerText=success?'✓ LINK COPIED!':'COPY FAILED';
+} catch(e) {
+this.innerText='COPY FAILED';
+}
+document.body.removeChild(temp);
+"
+style="--hover-glow:#fff;--hover-border:#fff;display:block;width:100%;background:#181818;color:#fff;border:1px solid #888;border-radius:9px;padding:13px;margin-top:14px;font-weight:bold;letter-spacing:2px;">
+COPY CLUB LINK
+</button>
+
+<!-- CHESS.COM API + SNOW TRAIL -->
+
+<script>
+(function(){
+
+/* SNOWMAN CURSOR THAT FOLLOWS THE MOUSE */
+var snowmanCursor=document.createElement('span');
+snowmanCursor.id='itu-snowman-cursor';
+snowmanCursor.textContent='⛄️';
+document.body.appendChild(snowmanCursor);
+
+var theme=document.getElementById('itu-theme');
+
+document.addEventListener('mousemove',function(e){
+  if(theme && theme.contains(e.target)){
+    snowmanCursor.style.display='block';
+    snowmanCursor.style.left=e.clientX+'px';
+    snowmanCursor.style.top=e.clientY+'px';
+  } else {
+    snowmanCursor.style.display='none';
+  }
+});
+
+/* SNOW TRAIL */
+var lastSnow=0;
+
+document.addEventListener('mousemove',function(e){
+  var now=Date.now();
+  if(now-lastSnow<35) return;
+  lastSnow=now;
+
+  var snow=document.createElement('span');
+  snow.className='snow-trail';
+  snow.textContent=Math.random()>.5?'❄️':'❄';
+
+  snow.style.left=e.clientX+'px';
+  snow.style.top=e.clientY+'px';
+  snow.style.fontSize=(8+Math.random()*10)+'px';
+  snow.style.setProperty('--snow-x',(-15+Math.random()*30)+'px');
+  snow.style.setProperty('--snow-y',(15+Math.random()*25)+'px');
+
+  document.body.appendChild(snow);
+  setTimeout(function(){snow.remove()},900);
+});
+
+/* LOAD PROFILE PICTURES */
+function loadAvatar(username,imageId,fallbackId,letter){
+  var avatar=document.getElementById(imageId);
+  var fallback=document.getElementById(fallbackId);
+
+  fetch('https://api.chess.com/pub/player/'+username)
+    .then(function(response){
+      if(!response.ok) throw new Error('Profile unavailable');
+      return response.json();
+    })
+    .then(function(profile){
+      if(profile.avatar){
+        avatar.onload=function(){
+          avatar.style.display='block';
+          fallback.style.display='none';
+        };
+        avatar.onerror=function(){
+          avatar.style.display='none';
+          fallback.style.display='block';
+        };
+        avatar.src=profile.avatar;
+      }
+    })
+    .catch(function(){fallback.textContent=letter;});
+}
+
+loadAvatar('i-am-hawk','hawk-live-avatar','hawk-avatar-fallback','H');
+loadAvatar('watchandlearn101','watch-live-avatar','watch-avatar-fallback','W');
+loadAvatar('lowkbadmove','lowk-live-avatar','lowk-avatar-fallback','L');
+loadAvatar('k1ngslayer01','kingslayer-live-avatar','kingslayer-avatar-fallback','K');
+
+/* LOAD MEMBER COUNT */
+function loadMemberCount(){
+  var count=document.getElementById('itu-member-count');
+  var status=document.getElementById('itu-member-status');
+  var dot=document.getElementById('itu-member-dot');
+
+  fetch('https://api.chess.com/pub/club/i-tu')
+    .then(function(response){
+      if(!response.ok) throw new Error('Club data unavailable');
+      return response.json();
+    })
+    .then(function(club){
+      if(typeof club.members_count==='number'){
+        count.textContent=club.members_count.toLocaleString();
+        status.textContent='Club count loaded';
+        dot.style.background='#35d66f';
+        dot.style.boxShadow='0 0 8px #35d66f';
+      } else {
+        throw new Error('Member count unavailable');
+      }
+    })
+    .catch(function(){
+      count.textContent='--';
+      status.textContent='Member count unavailable';
+      dot.style.background='#ff5555';
+      dot.style.boxShadow='0 0 8px #ff5555';
+    });
+}
+
+/* TURN JOIN DATE INTO TIME AGO */
+function timeAgo(timestamp){
+  var seconds=Math.max(0,Math.floor(Date.now()/1000-timestamp));
+
+  if(seconds<60){
+    return 'JUST NOW';
+  }
+
+  var minutes=Math.floor(seconds/60);
+  if(minutes<60){
+    return minutes+' MINUTE'+(minutes===1?'':'S')+' AGO';
+  }
+
+  var hours=Math.floor(minutes/60);
+  if(hours<24){
+    return hours+' HOUR'+(hours===1?'':'S')+' AGO';
+  }
+
+  var days=Math.floor(hours/24);
+  if(days<7){
+    return days+' DAY'+(days===1?'':'S')+' AGO';
+  }
+
+  var weeks=Math.floor(days/7);
+  if(days<30){
+    return weeks+' WEEK'+(weeks===1?'':'S')+' AGO';
+  }
+
+  var months=Math.floor(days/30);
+  if(days<365){
+    return months+' MONTH'+(months===1?'':'S')+' AGO';
+  }
+
+  var years=Math.floor(days/365);
+  return years+' YEAR'+(years===1?'':'S')+' AGO';
+}
+
+/* NEWEST MEMBERS */
+function loadNewestMembers(){
+
+  var container=document.getElementById('itu-new-members');
+  var status=document.getElementById('itu-new-members-status');
+
+  fetch('https://api.chess.com/pub/club/i-tu/members')
+    .then(function(response){
+      if(!response.ok) throw new Error('Member list unavailable');
+      return response.json();
+    })
+    .then(function(data){
+
+      var members=[];
+
+      ['weekly','monthly','all_time'].forEach(function(group){
+        if(Array.isArray(data[group])){
+          data[group].forEach(function(member){
+            if(member.username && typeof member.joined==='number'){
+              members.push(member);
+            }
+          });
+        }
+      });
+
+      /* SORT BY JOIN DATE */
+      members.sort(function(a,b){
+        return b.joined-a.joined;
+      });
+
+      /* REMOVE DUPLICATES */
+      var seen={};
+      members=members.filter(function(member){
+        var key=member.username.toLowerCase();
+        if(seen[key]) return false;
+        seen[key]=true;
+        return true;
+      });
+
+      /* SHOW THREE NEWEST */
+      var newest=members.slice(0,3);
+
+      container.innerHTML='';
+
+      if(newest.length===0){
+        container.innerHTML='<div class="new-members-status">No member data available.</div>';
+        status.textContent='';
+        return;
+      }
+
+      newest.forEach(function(member,index){
+
+        var card=document.createElement('div');
+        card.className='new-member-card';
+
+        var avatarBox=document.createElement('div');
+        avatarBox.className='new-member-avatar';
+        avatarBox.textContent=member.username.charAt(0).toUpperCase();
+
+        var info=document.createElement('div');
+        info.className='new-member-info';
+
+        var nameLink=document.createElement('a');
+        nameLink.href='https://www.chess.com/member/'+encodeURIComponent(member.username);
+        nameLink.target='_blank';
+        nameLink.rel='noopener noreferrer';
+        nameLink.className='profile-name-link';
+
+        var name=document.createElement('div');
+        name.className='new-member-name';
+        name.textContent='@'+member.username;
+
+        nameLink.appendChild(name);
+
+        var date=document.createElement('div');
+        date.className='new-member-date';
+        date.textContent='JOINED '+timeAgo(member.joined);
+
+        info.appendChild(nameLink);
+        info.appendChild(date);
+
+        var rank=document.createElement('div');
+        rank.className='new-member-rank';
+        rank.textContent='#'+(index+1);
+
+        card.appendChild(avatarBox);
+        card.appendChild(info);
+        card.appendChild(rank);
+
+        container.appendChild(card);
+
+        /* LOAD MEMBER AVATAR */
+        fetch('https://api.chess.com/pub/player/'+encodeURIComponent(member.username))
+          .then(function(response){
+            if(!response.ok) throw new Error('Avatar unavailable');
+            return response.json();
+          })
+          .then(function(profile){
+            if(profile.avatar){
+              var img=document.createElement('img');
+              img.alt=member.username;
+              img.src=profile.avatar;
+              img.onerror=function(){
+                avatarBox.textContent=member.username.charAt(0).toUpperCase();
+              };
+              avatarBox.textContent='';
+              avatarBox.appendChild(img);
+            }
+          })
+          .catch(function(){});
+      });
+
+      status.textContent='THE 3 MOST RECENTLY JOINED MEMBERS';
+    })
+    .catch(function(){
+      container.innerHTML='<div class="new-members-status">Could not load members right now.</div>';
+      status.textContent='Chess.com API unavailable';
+    });
+}
+
+/* INITIAL LOAD */
+loadMemberCount();
+loadNewestMembers();
+
+/* REFRESH EVERY 5 MINUTES */
+setInterval(loadMemberCount,300000);
+setInterval(loadNewestMembers,300000);
+
+})();
+</script>
+
+</div>
+</div>
+
+
+
+
+
+
+
+<style>
+/* UNIVERSAL BLACK / WHITE HOVER GLOW */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .section-panel,
+#itu-theme .new-members-box,
+#itu-theme .new-member-card,
+#itu-theme .member-counter,
+#itu-theme .itu-title-lockup,
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap,
+#itu-theme .new-member-avatar,
+#itu-theme a,
+#itu-theme button,
+#itu-theme [role="button"] {
+  transition: box-shadow .25s ease, border-color .25s ease, background-color .25s ease, transform .25s ease, filter .25s ease !important;
+}
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover,
+#itu-theme a:hover,
+#itu-theme button:hover,
+#itu-theme [role="button"]:hover {
+  border-color: #eee !important;
+  box-shadow: 0 0 7px rgba(255,255,255,.35), 0 0 17px rgba(255,255,255,.22) !important;
+  filter: brightness(1.08) !important;
+}
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme a:hover,
+#itu-theme button:hover,
+#itu-theme [role="button"]:hover {
+  transform: translateY(-1px);
+}
+/* Title text remains untouched; only its matching frame softly glows. */
+#itu-theme .itu-title-lockup:hover .itu-title-main,
+#itu-theme .itu-title-main:hover {
+  color: inherit !important;
+  background: none !important;
+  -webkit-text-fill-color: inherit !important;
+  text-shadow: none !important;
+}
+/* White-only hover accents, never the default gray hover. */
+#itu-theme a:hover, #itu-theme button:hover, #itu-theme [role="button"]:hover {
+  background-color: rgba(255,255,255,.08) !important;
+  color: #fff !important;
+}
+
+/* FESTIVE CHESS HEADER BOX — keeps the CHESS font exactly as-is */
+#itu-theme:not([data-color="on"]) > div[data-color-bg] {
+  background:linear-gradient(145deg,#090909 0%,#14100b 48%,#080808 100%)!important;
+  border:1px solid transparent!important;
+  border-image:linear-gradient(120deg,#b3263c,#d8b65b,#168344,#d8b65b,#b3263c) 1!important;
+  box-shadow:0 0 8px rgba(184,35,57,.16),0 0 12px rgba(20,128,65,.12),inset 0 0 16px rgba(214,176,78,.04)!important;
+}
+#itu-theme:not([data-color="on"]) > div[data-color-bg]:hover {
+  border-image:linear-gradient(120deg,#d33b52,#f0cf72,#28a75e,#f0cf72,#d33b52) 1!important;
+  box-shadow:0 0 10px rgba(207,43,65,.22),0 0 18px rgba(24,140,72,.17),0 0 22px rgba(218,179,73,.12)!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  box-shadow:0 0 9px rgba(23,130,63,.2),0 0 14px rgba(180,31,50,.16),inset 0 0 15px rgba(214,176,78,.05)!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg]:hover {
+  box-shadow:0 0 12px rgba(23,130,63,.28),0 0 20px rgba(180,31,50,.22),0 0 24px rgba(214,176,78,.14)!important;
+}
+</style>
+
+<style>
+/* MAIN THEME — the six requested colors, balanced across the ORIGINAL layout */
+:root {
+  --itu-offwhite:#F3F0EC;
+  --itu-lavender:#A4AABB;
+  --itu-taupe:#D5C9BE;
+  --itu-chocolate:#71554A;
+  --itu-caramel:#AF7C5E;
+  --itu-orange:#D38B5A;
+  --itu-ink:#59443B;
+  --itu-muted:#806B60;
+}
+
+/* Off-white is the main canvas — not brown or black. */
+html, body {
+  background:var(--itu-offwhite)!important;
+}
+#itu-theme:not([data-color="on"]),
+#itu-theme:not([data-color="on"]):not([data-color="on"]) {
+  background:var(--itu-offwhite)!important;
+  color:var(--itu-chocolate)!important;
+  border:1px solid var(--itu-taupe)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"])::before,
+#itu-theme:not([data-color="on"])::after {
+  display:none!important;
+  content:none!important;
+  animation:none!important;
+}
+#itu-snowman-cursor,
+#itu-theme:not([data-color="on"]) .snow-trail {
+  filter:none!important;
+}
+
+/* Lavender header with a rich chocolate title. */
+#itu-theme:not([data-color="on"]) > div[data-color-bg] {
+  background:var(--itu-lavender)!important;
+  border:1px solid var(--itu-taupe)!important;
+  border-radius:11px!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .itu-title-main,
+#itu-theme:not([data-color="on"]) .itu-title-main:hover {
+  background:none!important;
+  color:var(--itu-chocolate)!important;
+  -webkit-text-fill-color:var(--itu-chocolate)!important;
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+
+/* Warm taupe feature cards; off-white and caramel profile cards. */
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel {
+  background:var(--itu-taupe)!important;
+  border:1px solid #C4B5AA!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .watch-profile {
+  background:var(--itu-offwhite)!important;
+  border:1px solid var(--itu-taupe)!important;
+  border-left:4px solid var(--itu-caramel)!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-counter {
+  background:var(--itu-chocolate)!important;
+  border:1px solid var(--itu-chocolate)!important;
+  color:var(--itu-offwhite)!important;
+  box-shadow:none!important;
+}
+
+/* Text contrast is deliberately warm and readable. */
+#itu-theme:not([data-color="on"]) .hawk-name,
+#itu-theme:not([data-color="on"]) .watch-name,
+#itu-theme:not([data-color="on"]) .profile-name-link,
+#itu-theme:not([data-color="on"]) .hawk-owner-label,
+#itu-theme:not([data-color="on"]) .member-heading,
+#itu-theme:not([data-color="on"]) .new-members-heading,
+#itu-theme:not([data-color="on"]) .new-member-name {
+  color:var(--itu-chocolate)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-number {
+  color:var(--itu-offwhite)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .member-caption,
+#itu-theme:not([data-color="on"]) .member-status,
+#itu-theme:not([data-color="on"]) .new-member-date,
+#itu-theme:not([data-color="on"]) .new-members-status {
+  color:var(--itu-muted)!important;
+}
+#itu-theme:not([data-color="on"]) .member-counter .member-caption,
+#itu-theme:not([data-color="on"]) .member-counter .member-status,
+#itu-theme:not([data-color="on"]) .member-counter .member-heading {
+  color:var(--itu-taupe)!important;
+}
+#itu-theme:not([data-color="on"]) .member-dot {
+  background:var(--itu-orange)!important;
+}
+#itu-theme:not([data-color="on"]) .new-members-heading {
+  border-bottom:1px solid #BCA99A!important;
+}
+
+/* Caramel member rows with off-white inner cards. */
+#itu-theme:not([data-color="on"]) .new-member-card {
+  background:var(--itu-offwhite)!important;
+  border:1px solid #C4B5AA!important;
+  color:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .new-member-avatar {
+  background:var(--itu-caramel)!important;
+  border:1px solid var(--itu-caramel)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .new-member-rank {
+  color:var(--itu-caramel)!important;
+}
+
+/* Chocolate avatar frames; warm cream centers. */
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap {
+  background:var(--itu-chocolate)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-avatar-inner,
+#itu-theme:not([data-color="on"]) .watch-avatar-inner {
+  background:var(--itu-offwhite)!important;
+  color:var(--itu-chocolate)!important;
+}
+
+/* Matte chocolate buttons. Hover lifts gently and shifts to soft orange. */
+#itu-theme:not([data-color="on"]) button,
+#itu-theme:not([data-color="on"]) a[data-hover-button],
+#itu-theme:not([data-color="on"]) [role="button"] {
+  background:var(--itu-chocolate)!important;
+  color:var(--itu-offwhite)!important;
+  border:1px solid var(--itu-chocolate)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#itu-theme:not([data-color="on"]) button:hover,
+#itu-theme:not([data-color="on"]) a[data-hover-button]:hover,
+#itu-theme:not([data-color="on"]) [role="button"]:hover {
+  background:var(--itu-orange)!important;
+  color:#fff!important;
+  border-color:var(--itu-orange)!important;
+  box-shadow:0 3px 8px rgba(71,48,37,.18)!important;
+  filter:none!important;
+  transform:translateY(-2px)!important;
+}
+#itu-theme:not([data-color="on"]) button:active,
+#itu-theme:not([data-color="on"]) a[data-hover-button]:active {
+  transform:translateY(0) scale(.985)!important;
+}
+
+/* Soft, matte hover effects on cards and avatars — no glow. */
+#itu-theme:not([data-color="on"]) .hawk-profile,
+#itu-theme:not([data-color="on"]) .watch-profile,
+#itu-theme:not([data-color="on"]) .member-counter,
+#itu-theme:not([data-color="on"]) .new-members-box,
+#itu-theme:not([data-color="on"]) .section-panel,
+#itu-theme:not([data-color="on"]) .new-member-card,
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap,
+#itu-theme:not([data-color="on"]) .new-member-avatar {
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-profile:hover,
+#itu-theme:not([data-color="on"]) .watch-profile:hover,
+#itu-theme:not([data-color="on"]) .member-counter:hover,
+#itu-theme:not([data-color="on"]) .new-members-box:hover,
+#itu-theme:not([data-color="on"]) .section-panel:hover,
+#itu-theme:not([data-color="on"]) .new-member-card:hover {
+  border-color:var(--itu-orange)!important;
+  box-shadow:0 3px 9px rgba(71,48,37,.13)!important;
+  filter:none!important;
+  transform:translateY(-2px)!important;
+}
+#itu-theme:not([data-color="on"]) .new-member-card:hover {
+  background:#E9DFD6!important;
+}
+#itu-theme:not([data-color="on"]) .hawk-avatar-wrap:hover,
+#itu-theme:not([data-color="on"]) .watch-avatar-wrap:hover,
+#itu-theme:not([data-color="on"]) .new-member-avatar:hover {
+  box-shadow:0 2px 7px rgba(71,48,37,.16)!important;
+  filter:none!important;
+  transform:scale(1.04)!important;
+}
+
+/* The 100 banner uses caramel, taupe and chocolate — not rainbow colors. */
+#itu-theme:not([data-color="on"]) .itu-100-banner {
+  background:var(--itu-caramel)!important;
+  border:2px solid var(--itu-orange)!important;
+  box-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .itu-100-sparkles,
+#itu-theme:not([data-color="on"]) .itu-100-number,
+#itu-theme:not([data-color="on"]) .itu-100-title {
+  color:var(--itu-offwhite)!important;
+  background:none!important;
+  -webkit-text-fill-color:var(--itu-offwhite)!important;
+  text-shadow:none!important;
+}
+#itu-theme:not([data-color="on"]) .itu-100-subtitle {
+  color:#FFF0E5!important;
+}
+
+/* CHRISTMAS MODE — preserved as a separate, unmistakably festive theme. */
+#itu-theme[data-color="on"] {
+  background:#173B2A!important;
+  color:#FFF4DF!important;
+  border:1px solid #C7A65A!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] > div[data-color-bg] {
+  background:#8F2635!important;
+  border:1px solid #D0AE62!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .hawk-profile,
+#itu-theme[data-color="on"] .watch-profile,
+#itu-theme[data-color="on"] .member-counter,
+#itu-theme[data-color="on"] .new-members-box,
+#itu-theme[data-color="on"] .section-panel {
+  background:#214B35!important;
+  border:1px solid #B99A55!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .hawk-profile { border-top:3px solid #D4B45F!important; }
+#itu-theme[data-color="on"] .watch-profile { border-left:4px solid #B72F43!important; }
+#itu-theme[data-color="on"] .hawk-avatar-wrap,
+#itu-theme[data-color="on"] .watch-avatar-wrap {
+  background:#D0AE62!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .hawk-avatar-inner,
+#itu-theme[data-color="on"] .watch-avatar-inner {
+  background:#173B2A!important;
+  color:#FFF4DF!important;
+}
+#itu-theme[data-color="on"] .hawk-name,
+#itu-theme[data-color="on"] .watch-name,
+#itu-theme[data-color="on"] .profile-name-link,
+#itu-theme[data-color="on"] .hawk-owner-label,
+#itu-theme[data-color="on"] .member-heading,
+#itu-theme[data-color="on"] .new-members-heading,
+#itu-theme[data-color="on"] .member-number,
+#itu-theme[data-color="on"] .new-member-name {
+  color:#FFF0CC!important;
+  text-shadow:none!important;
+}
+#itu-theme[data-color="on"] .member-caption,
+#itu-theme[data-color="on"] .member-status,
+#itu-theme[data-color="on"] .new-member-date,
+#itu-theme[data-color="on"] .new-members-status {
+  color:#D8CBAA!important;
+}
+#itu-theme[data-color="on"] .member-dot { background:#D0AE62!important; }
+#itu-theme[data-color="on"] .new-members-heading { border-bottom:1px solid #8F7444!important; }
+#itu-theme[data-color="on"] .new-member-card {
+  background:#8F2635!important;
+  border:1px solid #C6A65B!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .new-member-avatar {
+  background:#173B2A!important;
+  border:1px solid #D0AE62!important;
+  color:#FFF4DF!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .new-member-rank { color:#E2C574!important; }
+#itu-theme[data-color="on"] button,
+#itu-theme[data-color="on"] a[data-hover-button],
+#itu-theme[data-color="on"] [role="button"] {
+  background:#9E2638!important;
+  color:#FFF4DF!important;
+  border:1px solid #D6B85F!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#itu-theme[data-color="on"] button:hover,
+#itu-theme[data-color="on"] a[data-hover-button]:hover,
+#itu-theme[data-color="on"] [role="button"]:hover {
+  background:#24613D!important;
+  color:#FFF4DF!important;
+  border-color:#E0C875!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.2)!important;
+  transform:translateY(-2px)!important;
+}
+#itu-theme[data-color="on"] .itu-title-main,
+#itu-theme[data-color="on"] .itu-title-main:hover {
+  background:none!important;
+  color:#F5D98A!important;
+  -webkit-text-fill-color:#F5D98A!important;
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+#itu-theme[data-color="on"] .itu-100-banner {
+  background:#214B35!important;
+  border:2px solid #D0AE62!important;
+  box-shadow:none!important;
+}
+#itu-theme[data-color="on"] .itu-100-sparkles,
+#itu-theme[data-color="on"] .itu-100-number,
+#itu-theme[data-color="on"] .itu-100-title {
+  color:#F5D98A!important;
+  -webkit-text-fill-color:#F5D98A!important;
+  text-shadow:none!important;
+}
+#itu-theme[data-color="on"] .itu-100-subtitle { color:#E4D8B9!important; }
+</style>
+
+<style>
+/* FINAL HOVER CLEANUP — text stays plain; profile cards stay calm. */
+
+/* Text gets a small warm accent on hover — no box or rainbow frame. */
+#itu-theme a:not([data-hover-button]),
+#itu-theme .profile-name-link,
+#itu-theme .hawk-name,
+#itu-theme .watch-name,
+#itu-theme [data-color-text] {
+  transition:color .18s ease, text-decoration-color .18s ease!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+#itu-theme a:not([data-hover-button]):hover,
+#itu-theme .profile-name-link:hover,
+#itu-theme .profile-name-link:hover *,
+#itu-theme .hawk-name:hover,
+#itu-theme .watch-name:hover,
+#itu-theme [data-color-text]:hover {
+  background:transparent!important;
+  border-color:transparent!important;
+  outline:none!important;
+  box-shadow:none!important;
+  color:#B96F43!important;
+  text-decoration:underline!important;
+  text-decoration-color:#D99A68!important;
+  filter:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+
+/* No rainbow frame, glow, border flash, or zoom on profile-card hover. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover {
+  border-color:inherit!important;
+  box-shadow:inherit!important;
+  filter:none!important;
+  transform:none!important;
+}
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover {
+  background:inherit!important;
+  border-color:inherit!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+
+/* Keep the same clean behavior in both regular and Christmas modes. */
+#itu-theme .hawk-profile,
+#itu-theme .watch-profile,
+#itu-theme .hawk-avatar-wrap,
+#itu-theme .watch-avatar-wrap {
+  transition:none!important;
+}
+</style>
+
+<style>
+/* DEFINITIVE HOVER CLEANUP — remove all old rainbow/white hover frames. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover,
+#itu-theme > div[data-color-bg]:hover,
+#itu-theme[data-color="on"] > div[data-color-bg]:hover,
+#itu-theme:not([data-color="on"]) > div[data-color-bg]:hover {
+  border-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+
+/* Keep profile and content cards stationary; no hover frame or zoom. */
+#itu-theme .hawk-profile:hover,
+#itu-theme .watch-profile:hover,
+#itu-theme .section-panel:hover,
+#itu-theme .new-members-box:hover,
+#itu-theme .new-member-card:hover,
+#itu-theme .member-counter:hover,
+#itu-theme .itu-title-lockup:hover,
+#itu-theme .hawk-avatar-wrap:hover,
+#itu-theme .watch-avatar-wrap:hover,
+#itu-theme .new-member-avatar:hover,
+#itu-theme > div[data-color-bg]:hover {
+  transform:none!important;
+}
+
+/* Cancel the old universal white glow/background on links and buttons. */
+#itu-theme a:hover,
+#itu-theme button:hover,
+#itu-theme [role="button"]:hover {
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+#itu-theme a:not([data-hover-button]):hover {
+  background:transparent!important;
+}
+
+/* Preserve the intended text-only caramel hover. */
+#itu-theme a:not([data-hover-button]):hover,
+#itu-theme .profile-name-link:hover,
+#itu-theme .profile-name-link:hover *,
+#itu-theme .hawk-name:hover,
+#itu-theme .watch-name:hover,
+#itu-theme [data-color-text]:hover {
+  color:#B96F43!important;
+  text-decoration:underline!important;
+  text-decoration-color:#D99A68!important;
+  text-underline-offset:3px;
+  text-shadow:none!important;
+}
+</style>
